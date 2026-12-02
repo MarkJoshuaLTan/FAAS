@@ -17,3 +17,7 @@ pnpm-debug.log*
 .idea
 .DS_Store
 Thumbs.db
+
+# Local print verification and preview logs
+/tmp/
+debug.log

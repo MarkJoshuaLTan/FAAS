@@ -348,10 +348,11 @@ export function Toolbar({
               className="select-control"
               value={settings.printMode}
               onChange={(e) => onUpdateSettings({ printMode: e.target.value as PrintMode })}
-              title="Choose what prints: Data Only, Red Test Rectangles for alignment, or Full Form"
+              aria-label="Print mode"
+              title="Choose what prints: Data Only, Red Test Rectangles with Data, or Full Form"
             >
               <option value="data-only">Data Only (Pre-Printed Paper)</option>
-              <option value="test-boxes">Test Boxes (Red Rectangles)</option>
+              <option value="test-boxes">Test Boxes + Data (Red Rectangles)</option>
               <option value="full-form">Full Form (Blank Paper)</option>
             </select>
 
@@ -416,7 +417,7 @@ export function Toolbar({
               type="button"
               className="btn btn-sm"
               onClick={onFillTestData}
-              title="Fill all fields with sample text to test printer alignment on your pre-printed A4 paper"
+              title="Fill all fields with sample text to test alignment on pre-printed Letter paper (8.5 × 11 inches)"
             >
               <FlaskConical size={13} /> Fill Test Data
             </button>
@@ -429,6 +430,9 @@ export function Toolbar({
               <Printer size={13} /> Test Print
             </button>
           </div>
+          <p className="print-paper-hint">
+            Paper: <strong>Letter · 8.5 × 11 in</strong>. Print at 100% / Actual size, with no margins and headers/footers off.
+          </p>
         </div>
       )}
 

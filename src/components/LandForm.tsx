@@ -69,7 +69,7 @@ export function LandForm({
 
   return (
     <section
-      className="faas-sheet"
+      className="faas-sheet faas-sheet-land"
       aria-label="Real Property Field Appraisal and Assessment Sheet - Land"
     >
       <div className="form-frame">

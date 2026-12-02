@@ -4,6 +4,7 @@ import type { CalcTrigger } from '../utils/calculations';
 
 interface EditableFieldProps {
   fieldKey: string;
+  ariaLabel?: string;
   value: string;
   onChange: (key: string, value: string, calcTrigger?: CalcTrigger) => void;
   onFocusField: (key: string) => void;
@@ -20,6 +21,7 @@ interface EditableFieldProps {
 
 export function EditableField({
   fieldKey,
+  ariaLabel,
   value,
   onChange,
   onFocusField,
@@ -50,6 +52,8 @@ export function EditableField({
   if (multiline) {
     return (
       <textarea
+        aria-label={ariaLabel || fieldKey}
+        data-field-key={fieldKey}
         className={`f-textarea ${className} ${activeCls}`.trim()}
         rows={rows}
         value={value}
@@ -64,6 +68,8 @@ export function EditableField({
   return (
     <input
       type="text"
+      aria-label={ariaLabel || fieldKey}
+      data-field-key={fieldKey}
       className={`f-input ${className} ${activeCls}`.trim()}
       data-preprinted={preprinted ? '1' : undefined}
       value={value}
