@@ -1502,9 +1502,10 @@ html, body {
   }
 
   /* ========================================================================
-     TEST BOXES PRINT MODE (Red Alignment Rectangles Only)
-     Prints crisp red rectangles around every editable field, checkbox, and
-     sketch box so you can verify alignment on pre-printed A4 paper.
+     TEST BOXES PRINT MODE (Red Alignment Rectangles Only — Zero Text)
+     Prints ONLY crisp red rectangles around every editable field, checkbox,
+     and sketch box (hiding all text, checkmarks, and sketch contents) so
+     you can verify exact alignment on pre-printed A4 paper.
      ======================================================================== */
   .print-test-boxes {
     -webkit-print-color-adjust: exact !important;
@@ -1518,6 +1519,17 @@ html, body {
     outline: none !important;
     box-sizing: border-box !important;
     border-radius: 0 !important;
+  }
+
+  .print-test-boxes .f-input,
+  .print-test-boxes .f-textarea,
+  .print-test-boxes .tax-check {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  .print-test-boxes .sketch-preview-wrap > * {
+    visibility: hidden !important;
   }
 
   .print-test-boxes .tax-check {
