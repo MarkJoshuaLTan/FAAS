@@ -20,7 +20,6 @@ interface PersistedData {
 const DEFAULT_SETTINGS: EditorSettings = {
   autoCalc: true,
   editLabels: false,
-  paper: 'letter',
   zoom: 1,
   showSidebar: false
 };

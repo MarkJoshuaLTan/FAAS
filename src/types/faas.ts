@@ -1,5 +1,4 @@
 export type FormType = 'building' | 'land';
-export type PaperSize = 'letter' | 'a4' | 'legal';
 export type TextAlign = 'left' | 'center' | 'right';
 
 export interface FieldStyle {
@@ -53,7 +52,6 @@ export interface FaasDocument {
 export interface EditorSettings {
   autoCalc: boolean;
   editLabels: boolean;
-  paper: PaperSize;
   zoom: number;
   showSidebar: boolean;
 }

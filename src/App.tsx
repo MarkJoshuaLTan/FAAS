@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { BuildingForm } from './components/BuildingForm';
 import { LandForm } from './components/LandForm';
 import { RecordsSidebar } from './components/RecordsSidebar';
@@ -35,23 +34,6 @@ export function App() {
     updateSettings
   } = useFaasEditor();
 
-  // Dynamic @page size for printing
-  useEffect(() => {
-    const id = 'faas-dynamic-page-style';
-    let styleEl = document.getElementById(id) as HTMLStyleElement | null;
-    if (!styleEl) {
-      styleEl = document.createElement('style');
-      styleEl.id = id;
-      document.head.appendChild(styleEl);
-    }
-    const sizeMap = {
-      letter: 'letter portrait',
-      a4: 'A4 portrait',
-      legal: 'legal portrait'
-    };
-    styleEl.textContent = `@media print { @page { size: ${sizeMap[settings.paper]}; margin: 0.25in; } }`;
-  }, [settings.paper]);
-
   const handlePrint = () => {
     if (settings.editLabels) {
       updateSettings({ editLabels: false });
@@ -65,7 +47,7 @@ export function App() {
 
   return (
     <div
-      className={`app-shell paper-${settings.paper} ${settings.editLabels ? 'edit-labels-mode' : ''}`}
+      className={`app-shell ${settings.editLabels ? 'edit-labels-mode' : ''}`}
       style={{ '--zoom': settings.zoom } as React.CSSProperties}
     >
       <Toolbar

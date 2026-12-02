@@ -19,7 +19,7 @@ import {
   Undo2,
   Upload
 } from 'lucide-react';
-import type { EditorSettings, FieldStyle, FormType, PaperSize } from '../types/faas';
+import type { EditorSettings, FieldStyle, FormType } from '../types/faas';
 
 interface ToolbarProps {
   formType: FormType;
@@ -81,7 +81,6 @@ export function Toolbar({
           </button>
 
           <div className="brand">
-            <div className="brand-badge">FAAS</div>
             <input
               type="text"
               className="doc-title-input"
@@ -300,18 +299,6 @@ export function Toolbar({
           </button>
 
           <div className="toolbar-divider" />
-
-          <select
-            className="select-control"
-            value={settings.paper}
-            onChange={(e) => onUpdateSettings({ paper: e.target.value as PaperSize })}
-            aria-label="Paper Size"
-            title="Paper Size"
-          >
-            <option value="letter">Letter (8.5 × 11&quot;)</option>
-            <option value="a4">A4 (210 × 297mm)</option>
-            <option value="legal">Legal (8.5 × 13&quot;)</option>
-          </select>
 
           <select
             className="select-control"

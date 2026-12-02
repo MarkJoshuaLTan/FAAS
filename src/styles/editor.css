@@ -16,9 +16,9 @@
   --success: #15803d;
   --sheet-shadow: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
 
-  --sheet-width: 8.5in;
-  --sheet-min-height: 11in;
-  --sheet-padding: 0.32in 0.36in;
+  --sheet-width: 210mm;
+  --sheet-min-height: 297mm;
+  --sheet-padding: 8mm 9mm;
   --form-border: 1px solid #111111;
   --form-outer-border: 2px solid #111111;
   --form-font: Arial, Helvetica, "Liberation Sans", sans-serif;
@@ -44,16 +44,6 @@ html, body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-.app-shell.paper-a4 {
-  --sheet-width: 210mm;
-  --sheet-min-height: 297mm;
-}
-
-.app-shell.paper-legal {
-  --sheet-width: 8.5in;
-  --sheet-min-height: 13in;
 }
 
 /* ==========================================================================
@@ -1368,6 +1358,11 @@ html, body {
    ========================================================================== */
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 7mm;
+  }
+
   html, body {
     background: #ffffff !important;
     margin: 0 !important;
