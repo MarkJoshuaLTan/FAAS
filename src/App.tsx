@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { BuildingForm } from './components/BuildingForm';
 import { LandForm } from './components/LandForm';
 import { RecordsSidebar } from './components/RecordsSidebar';
 import { Toolbar } from './components/Toolbar';
+import { ZoomBar } from './components/ZoomBar';
 import { useFaasEditor } from './hooks/useFaasEditor';
 
 export function App() {
@@ -29,13 +31,15 @@ export function App() {
     deleteDocument,
     selectDocument,
     resetActiveDocument,
-    exportJson,
-    importJson,
     updateSettings,
     updateCalibration,
     resetCalibration,
     fillTestData
   } = useFaasEditor();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+  }, [settings.theme]);
 
   const handlePrint = () => {
     if (settings.editLabels) {
@@ -89,8 +93,6 @@ export function App() {
         onUpdateCalibration={updateCalibration}
         onResetCalibration={resetCalibration}
         onFillTestData={fillTestData}
-        onExportJson={exportJson}
-        onImportJson={importJson}
         onReset={resetActiveDocument}
         onPrint={handlePrint}
       />
@@ -135,6 +137,11 @@ export function App() {
           </div>
         </main>
       </div>
+
+      <ZoomBar
+        zoom={settings.zoom}
+        onChange={(zoom) => updateSettings({ zoom })}
+      />
 
       {toast && (
         <div className="toast show no-print" role="status" aria-live="polite">

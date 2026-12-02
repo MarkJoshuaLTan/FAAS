@@ -1,6 +1,7 @@
 export type FormType = 'building' | 'land';
 export type TextAlign = 'left' | 'center' | 'right';
 export type PrintMode = 'data-only' | 'test-boxes' | 'full-form';
+export type ThemeMode = 'dark' | 'light';
 
 export interface PrintCalibration {
   offsetX: number; // mm
@@ -62,6 +63,7 @@ export interface EditorSettings {
   editLabels: boolean;
   zoom: number;
   showSidebar: boolean;
+  theme: ThemeMode;
   printMode: PrintMode;
   showCalibration: boolean;
   calibration: {

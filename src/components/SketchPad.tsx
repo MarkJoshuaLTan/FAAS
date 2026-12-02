@@ -21,6 +21,13 @@ import {
 } from 'lucide-react';
 import type { ShapeKind, SketchData, SketchShape, SketchTextBox } from '../types/faas';
 import { EditableLabel } from './EditableLabel';
+import { SelectMenu } from './SelectMenu';
+
+const STROKE_OPTIONS = [
+  { value: '2', label: 'Thin' },
+  { value: '3', label: 'Normal' },
+  { value: '5', label: 'Bold' }
+] as const;
 
 type DrawMode = 'select' | 'textbox' | 'pen' | 'line' | 'rect' | 'circle' | 'triangle' | 'arrow' | 'eraser';
 type HandleId = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'p1' | 'p2';
@@ -967,18 +974,16 @@ export function SketchPad({
 
                   <div className="toolbar-divider" />
 
-                  <label className="sketch-stroke-label" title="Line thickness">
+                  <div className="sketch-stroke-label" title="Line thickness">
                     <span>Size:</span>
-                    <select
-                      className="select-control"
-                      value={strokeWidth}
-                      onChange={(e) => handleStrokeWidthChange(Number(e.target.value))}
-                    >
-                      <option value={2}>Thin</option>
-                      <option value={3}>Normal</option>
-                      <option value={5}>Bold</option>
-                    </select>
-                  </label>
+                    <SelectMenu
+                      value={String(strokeWidth)}
+                      options={STROKE_OPTIONS}
+                      onChange={(val) => handleStrokeWidthChange(Number(val))}
+                      ariaLabel="Line thickness"
+                      variant="raised"
+                    />
+                  </div>
 
                   <button
                     type="button"

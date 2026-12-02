@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   AlignCenter,
   AlignLeft,
@@ -6,22 +6,29 @@ import {
   Bold,
   Calculator,
   CaseUpper,
-  Download,
   FileEdit,
   FlaskConical,
-  FolderOpen,
   Italic,
   Minus,
+  Moon,
   PanelLeft,
   Plus,
   Printer,
   Redo2,
   RotateCcw,
   SlidersHorizontal,
+  Sun,
   Undo2,
-  Upload
+  X
 } from 'lucide-react';
 import type { EditorSettings, FieldStyle, FormType, PrintCalibration, PrintMode } from '../types/faas';
+import { SelectMenu } from './SelectMenu';
+
+const PRINT_MODE_OPTIONS: ReadonlyArray<{ value: PrintMode; label: string }> = [
+  { value: 'data-only', label: 'Data only (Pre-printed paper)' },
+  { value: 'test-boxes', label: 'Test boxes + data (Red outline)' },
+  { value: 'full-form', label: 'Full form (Blank paper)' }
+];
 
 interface ToolbarProps {
   formType: FormType;
@@ -42,8 +49,6 @@ interface ToolbarProps {
   onUpdateCalibration: (patch: Partial<PrintCalibration>) => void;
   onResetCalibration: () => void;
   onFillTestData: () => void;
-  onExportJson: () => void;
-  onImportJson: (file: File) => void;
   onReset: () => void;
   onPrint: () => void;
 }
@@ -67,379 +72,438 @@ export function Toolbar({
   onUpdateCalibration,
   onResetCalibration,
   onFillTestData,
-  onExportJson,
-  onImportJson,
   onReset,
   onPrint
 }: ToolbarProps) {
-  const fileRef = useRef<HTMLInputElement | null>(null);
+  const [showPrintSetup, setShowPrintSetup] = useState(false);
+  const printSetupId = useId();
+  const popoverAnchorRef = useRef<HTMLDivElement | null>(null);
   const currentFontSize = activeFieldStyle.fontSize || 10.5;
+  const formatDisabledTitle = 'Click any field on the sheet to format text';
+
+  // Close Print setup popover on Escape or outside click
+  useEffect(() => {
+    if (!showPrintSetup) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowPrintSetup(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (popoverAnchorRef.current && !popoverAnchorRef.current.contains(e.target as Node)) {
+        setShowPrintSetup(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [showPrintSetup]);
+
+  const hasCustomCal =
+    calibration.offsetX !== 0 ||
+    calibration.offsetY !== 0 ||
+    calibration.scaleX !== 100 ||
+    calibration.scaleY !== 100;
 
   return (
     <header className="editor-toolbar no-print" role="banner">
-      {/* Row 1: Primary Navigation & Document Actions */}
-      <div className="toolbar-row">
-        <div className="toolbar-group">
+      <div className="toolbar-bar">
+        {/* Zone 1: Document & Form Context */}
+        <div className="toolbar-zone zone-doc">
           <button
             type="button"
-            className={`btn icon-btn ${settings.showSidebar ? 'active-toggle' : ''}`}
+            className={`btn btn-compact ${settings.showSidebar ? 'active-toggle' : ''}`}
             onClick={() => onUpdateSettings({ showSidebar: !settings.showSidebar })}
-            title="Toggle Saved Records Sidebar"
+            aria-expanded={settings.showSidebar}
+            title="Toggle Saved Records sidebar"
           >
-            <PanelLeft size={15} />
-            <span>Records</span>
+            <PanelLeft size={14} />
+            <span className="hide-sm">Records</span>
           </button>
 
-          <div className="brand">
-            <input
-              type="text"
-              className="doc-title-input"
-              value={docTitle}
-              onChange={(e) => onRenameDoc(e.target.value)}
-              aria-label="Document Title"
-              title="Click to rename this record"
-            />
-          </div>
+          <input
+            type="text"
+            className="doc-title-input"
+            value={docTitle}
+            onChange={(e) => onRenameDoc(e.target.value)}
+            aria-label="Document Title"
+            title="Click to rename this record"
+          />
 
           <div className="segmented" role="tablist" aria-label="Select FAAS Form">
             <button
               type="button"
               role="tab"
+              aria-label="Building FAAS"
               aria-selected={formType === 'building'}
               className={`segmented-btn ${formType === 'building' ? 'active' : ''}`}
               onClick={() => onSwitchForm('building')}
             >
-              Building FAAS
+              Building
             </button>
             <button
               type="button"
               role="tab"
+              aria-label="Land FAAS"
               aria-selected={formType === 'land'}
               className={`segmented-btn ${formType === 'land' ? 'active' : ''}`}
               onClick={() => onSwitchForm('land')}
             >
-              Land FAAS
+              Land
             </button>
           </div>
         </div>
 
-        <div className="toolbar-group">
-          <button
-            type="button"
-            className="btn"
-            onClick={onExportJson}
-            title="Download record as JSON"
-          >
-            <Download size={14} /> Save JSON
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => fileRef.current?.click()}
-            title="Load record from JSON"
-          >
-            <Upload size={14} /> Load JSON
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) onImportJson(f);
-              e.target.value = '';
-            }}
-          />
-
-          <button type="button" className="btn btn-danger" onClick={onReset} title="Reset current form">
-            <RotateCcw size={14} /> Reset
-          </button>
-
-          <button
-            type="button"
-            className={`btn ${settings.showCalibration ? 'active-toggle' : ''}`}
-            onClick={() => onUpdateSettings({ showCalibration: !settings.showCalibration })}
-            title="Show/hide Pre-Printed Paper Test & Alignment Calibration bar"
-          >
-            <SlidersHorizontal size={14} /> Align / Test
-          </button>
-
-          <button type="button" className="btn btn-primary" onClick={onPrint} title="Print or Save as PDF">
-            <Printer size={14} />{' '}
-            {settings.printMode === 'data-only'
-              ? 'Print Data Only'
-              : settings.printMode === 'test-boxes'
-                ? 'Print Test Boxes'
-                : 'Print Full Form'}
-          </button>
-
-          <span className="save-status" title="Auto-saved in browser storage">
-            <span className={`save-dot ${saveState === 'saving' ? 'saving' : ''}`} />
-            <span>{saveState === 'saving' ? 'Saving...' : 'Saved'}</span>
-          </span>
-        </div>
-      </div>
-
-      {/* Row 2: Rich Editing Tools Ribbon */}
-      <div className="toolbar-row toolbar-row-tools">
-        <div className="toolbar-group">
-          {/* Undo / Redo */}
-          <button
-            type="button"
-            className="btn icon-only"
-            onClick={onUndo}
-            disabled={!canUndo}
-            title="Undo (Ctrl+Z)"
-          >
-            <Undo2 size={14} />
-          </button>
-          <button
-            type="button"
-            className="btn icon-only"
-            onClick={onRedo}
-            disabled={!canRedo}
-            title="Redo (Ctrl+Y)"
-          >
-            <Redo2 size={14} />
-          </button>
-
-          <div className="toolbar-divider" />
-
-          {/* Per-field Formatting Controls */}
-          <span className="toolbar-hint">
-            {activeField ? 'Field Style:' : 'Click a field to format:'}
-          </span>
-
-          <button
-            type="button"
-            className={`btn icon-only ${activeFieldStyle.bold ? 'active-toggle' : ''}`}
-            disabled={!activeField}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onUpdateFieldStyle({ bold: !activeFieldStyle.bold })}
-            title="Bold"
-          >
-            <Bold size={14} />
-          </button>
-          <button
-            type="button"
-            className={`btn icon-only ${activeFieldStyle.italic ? 'active-toggle' : ''}`}
-            disabled={!activeField}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onUpdateFieldStyle({ italic: !activeFieldStyle.italic })}
-            title="Italic"
-          >
-            <Italic size={14} />
-          </button>
-          <button
-            type="button"
-            className={`btn icon-only ${activeFieldStyle.uppercase ? 'active-toggle' : ''}`}
-            disabled={!activeField}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onUpdateFieldStyle({ uppercase: !activeFieldStyle.uppercase })}
-            title="UPPERCASE"
-          >
-            <CaseUpper size={15} />
-          </button>
-
-          <div className="toolbar-divider" />
-
-          <button
-            type="button"
-            className={`btn icon-only ${activeFieldStyle.align === 'left' ? 'active-toggle' : ''}`}
-            disabled={!activeField}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onUpdateFieldStyle({ align: 'left' })}
-            title="Align Left"
-          >
-            <AlignLeft size={14} />
-          </button>
-          <button
-            type="button"
-            className={`btn icon-only ${activeFieldStyle.align === 'center' ? 'active-toggle' : ''}`}
-            disabled={!activeField}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onUpdateFieldStyle({ align: 'center' })}
-            title="Align Center"
-          >
-            <AlignCenter size={14} />
-          </button>
-          <button
-            type="button"
-            className={`btn icon-only ${activeFieldStyle.align === 'right' ? 'active-toggle' : ''}`}
-            disabled={!activeField}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onUpdateFieldStyle({ align: 'right' })}
-            title="Align Right"
-          >
-            <AlignRight size={14} />
-          </button>
-
-          <div className="toolbar-divider" />
-
-          {/* Font size +/- */}
-          <div className="font-size-control">
+        {/* Zone 2: Inline History & Text Formatting Toolbelt */}
+        <div
+          className={`toolbar-zone zone-format ${activeField ? 'is-field-active' : ''}`}
+          role="group"
+          aria-label="Text formatting and history"
+        >
+          <div className="tool-pair">
             <button
               type="button"
-              className="btn icon-only"
+              className="tool-btn"
+              onClick={onUndo}
+              disabled={!canUndo}
+              title="Undo (Ctrl+Z)"
+              aria-label="Undo"
+            >
+              <Undo2 size={14} />
+            </button>
+            <button
+              type="button"
+              className="tool-btn"
+              onClick={onRedo}
+              disabled={!canRedo}
+              title="Redo (Ctrl+Y)"
+              aria-label="Redo"
+            >
+              <Redo2 size={14} />
+            </button>
+          </div>
+
+          <span className="tool-sep" aria-hidden="true" />
+
+          <div className="tool-pair">
+            <button
+              type="button"
+              className={`tool-btn ${activeFieldStyle.bold ? 'active-toggle' : ''}`}
+              disabled={!activeField}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onUpdateFieldStyle({ bold: !activeFieldStyle.bold })}
+              title={activeField ? 'Bold' : formatDisabledTitle}
+              aria-label="Bold"
+              aria-pressed={Boolean(activeFieldStyle.bold)}
+            >
+              <Bold size={13} />
+            </button>
+            <button
+              type="button"
+              className={`tool-btn ${activeFieldStyle.italic ? 'active-toggle' : ''}`}
+              disabled={!activeField}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onUpdateFieldStyle({ italic: !activeFieldStyle.italic })}
+              title={activeField ? 'Italic' : formatDisabledTitle}
+              aria-label="Italic"
+              aria-pressed={Boolean(activeFieldStyle.italic)}
+            >
+              <Italic size={13} />
+            </button>
+            <button
+              type="button"
+              className={`tool-btn ${activeFieldStyle.uppercase ? 'active-toggle' : ''}`}
+              disabled={!activeField}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onUpdateFieldStyle({ uppercase: !activeFieldStyle.uppercase })}
+              title={activeField ? 'Uppercase' : formatDisabledTitle}
+              aria-label="Uppercase"
+              aria-pressed={Boolean(activeFieldStyle.uppercase)}
+            >
+              <CaseUpper size={14} />
+            </button>
+          </div>
+
+          <span className="tool-sep" aria-hidden="true" />
+
+          <div className="tool-pair">
+            <button
+              type="button"
+              className={`tool-btn ${activeFieldStyle.align === 'left' ? 'active-toggle' : ''}`}
+              disabled={!activeField}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onUpdateFieldStyle({ align: 'left' })}
+              title={activeField ? 'Align left' : formatDisabledTitle}
+              aria-label="Align left"
+            >
+              <AlignLeft size={13} />
+            </button>
+            <button
+              type="button"
+              className={`tool-btn ${activeFieldStyle.align === 'center' ? 'active-toggle' : ''}`}
+              disabled={!activeField}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onUpdateFieldStyle({ align: 'center' })}
+              title={activeField ? 'Align center' : formatDisabledTitle}
+              aria-label="Align center"
+            >
+              <AlignCenter size={13} />
+            </button>
+            <button
+              type="button"
+              className={`tool-btn ${activeFieldStyle.align === 'right' ? 'active-toggle' : ''}`}
+              disabled={!activeField}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onUpdateFieldStyle({ align: 'right' })}
+              title={activeField ? 'Align right' : formatDisabledTitle}
+              aria-label="Align right"
+            >
+              <AlignRight size={13} />
+            </button>
+          </div>
+
+          <span className="tool-sep" aria-hidden="true" />
+
+          <div className="font-size-stepper" aria-label="Font size">
+            <button
+              type="button"
+              className="tool-btn tool-btn-xs"
               disabled={!activeField || currentFontSize <= 8}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => onUpdateFieldStyle({ fontSize: Math.max(8, Number((currentFontSize - 0.5).toFixed(1))) })}
-              title="Decrease font size"
+              onClick={() =>
+                onUpdateFieldStyle({ fontSize: Math.max(8, Number((currentFontSize - 0.5).toFixed(1))) })
+              }
+              title={activeField ? 'Decrease font size' : formatDisabledTitle}
+              aria-label="Decrease font size"
             >
-              <Minus size={12} />
+              <Minus size={11} />
             </button>
             <span className="font-size-val">{currentFontSize}px</span>
             <button
               type="button"
-              className="btn icon-only"
+              className="tool-btn tool-btn-xs"
               disabled={!activeField || currentFontSize >= 16}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => onUpdateFieldStyle({ fontSize: Math.min(16, Number((currentFontSize + 0.5).toFixed(1))) })}
-              title="Increase font size"
+              onClick={() =>
+                onUpdateFieldStyle({ fontSize: Math.min(16, Number((currentFontSize + 0.5).toFixed(1))) })
+              }
+              title={activeField ? 'Increase font size' : formatDisabledTitle}
+              aria-label="Increase font size"
             >
-              <Plus size={12} />
+              <Plus size={11} />
             </button>
           </div>
         </div>
 
-        <div className="toolbar-group">
-          <button
-            type="button"
-            className={`btn ${settings.autoCalc ? 'active-toggle' : ''}`}
-            onClick={() => onUpdateSettings({ autoCalc: !settings.autoCalc })}
-            title="Auto-calculate areas, market values, and assessed values"
+        {/* Zone 3: Sheet Utilities & Print Actions */}
+        <div className="toolbar-zone zone-actions">
+          <div className="utility-cluster">
+            <button
+              type="button"
+              className={`btn btn-ghost btn-compact ${settings.autoCalc ? 'active-toggle' : ''}`}
+              onClick={() => onUpdateSettings({ autoCalc: !settings.autoCalc })}
+              aria-pressed={settings.autoCalc}
+              title={`Auto-calculate areas, market values, and assessed values (${settings.autoCalc ? 'On' : 'Off'})`}
+            >
+              <Calculator size={13} />
+              <span className="hide-md">Auto-calc</span>
+              <span className={`state-pill ${settings.autoCalc ? 'on' : ''}`}>
+                {settings.autoCalc ? 'On' : 'Off'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className={`btn btn-ghost btn-compact ${settings.editLabels ? 'active-toggle' : ''}`}
+              onClick={() => onUpdateSettings({ editLabels: !settings.editLabels })}
+              aria-pressed={settings.editLabels}
+              title="Edit static form headings, labels, and signatory captions"
+            >
+              <FileEdit size={13} />
+              <span className="hide-md">Labels</span>
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-ghost btn-compact icon-only btn-danger"
+              onClick={onReset}
+              title="Reset current form to defaults"
+              aria-label="Reset current form"
+            >
+              <RotateCcw size={13} />
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-compact icon-only theme-toggle-btn"
+              onClick={() =>
+                onUpdateSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })
+              }
+              aria-label={settings.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={settings.theme === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode'}
+            >
+              {settings.theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            </button>
+          </div>
+
+          <span className="toolbar-divider" aria-hidden="true" />
+
+          <span
+            className="save-status"
+            title={saveState === 'saving' ? 'Saving changes…' : 'All changes saved locally'}
+            role="status"
           >
-            <Calculator size={14} /> Auto-Calc: {settings.autoCalc ? 'ON' : 'OFF'}
+            <span className={`save-dot ${saveState === 'saving' ? 'saving' : ''}`} />
+            <span className="save-label">{saveState === 'saving' ? 'Saving…' : 'Saved'}</span>
+          </span>
+
+          <div className="print-setup-anchor" ref={popoverAnchorRef}>
+            <button
+              type="button"
+              className={`btn btn-compact ${showPrintSetup ? 'active-toggle' : ''}`}
+              onClick={() => setShowPrintSetup((open) => !open)}
+              aria-label="Print setup"
+              aria-expanded={showPrintSetup}
+              aria-controls={printSetupId}
+              title="Print mode, alignment offsets, and test data"
+            >
+              <SlidersHorizontal size={14} />
+              <span className="hide-sm">Setup</span>
+              {hasCustomCal && <span className="cal-badge-dot" title="Custom alignment active" />}
+            </button>
+
+            {showPrintSetup && (
+              <div
+                className="print-popover"
+                id={printSetupId}
+                role="dialog"
+                aria-label="Print setup and alignment"
+              >
+                <div className="popover-header">
+                  <div>
+                    <strong>Print setup</strong>
+                    <span>Align output to pre-printed paper</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="tool-btn"
+                    aria-label="Close print setup"
+                    onClick={() => setShowPrintSetup(false)}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+
+                <div className="popover-section">
+                  <label className="popover-field-label" htmlFor={`${printSetupId}-mode`}>
+                    Output mode
+                  </label>
+                  <SelectMenu
+                    id={`${printSetupId}-mode`}
+                    value={settings.printMode}
+                    options={PRINT_MODE_OPTIONS}
+                    onChange={(next) => onUpdateSettings({ printMode: next })}
+                    ariaLabel="Output mode"
+                    variant="inset"
+                    fullWidth
+                  />
+                </div>
+
+                <div className="popover-section">
+                  <div className="popover-section-row">
+                    <span className="popover-field-label">Alignment calibration</span>
+                    <button
+                      type="button"
+                      className="link-reset-btn"
+                      onClick={onResetCalibration}
+                      disabled={!hasCustomCal}
+                    >
+                      Reset
+                    </button>
+                  </div>
+
+                  <div className="cal-grid">
+                    <label className="cal-cell" title="Shift printed output Left (-) or Right (+) in mm">
+                      <span>Offset X (mm)</span>
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={calibration.offsetX}
+                        onChange={(e) => onUpdateCalibration({ offsetX: Number(e.target.value) || 0 })}
+                      />
+                    </label>
+                    <label className="cal-cell" title="Shift printed output Up (-) or Down (+) in mm">
+                      <span>Offset Y (mm)</span>
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={calibration.offsetY}
+                        onChange={(e) => onUpdateCalibration({ offsetY: Number(e.target.value) || 0 })}
+                      />
+                    </label>
+                    <label className="cal-cell" title="Horizontal stretch/shrink (%)">
+                      <span>Scale X (%)</span>
+                      <input
+                        type="number"
+                        step="0.5"
+                        min="80"
+                        max="120"
+                        value={calibration.scaleX}
+                        onChange={(e) => onUpdateCalibration({ scaleX: Number(e.target.value) || 100 })}
+                      />
+                    </label>
+                    <label className="cal-cell" title="Vertical stretch/shrink (%)">
+                      <span>Scale Y (%)</span>
+                      <input
+                        type="number"
+                        step="0.5"
+                        min="80"
+                        max="120"
+                        value={calibration.scaleY}
+                        onChange={(e) => onUpdateCalibration({ scaleY: Number(e.target.value) || 100 })}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="popover-footer">
+                  <button
+                    type="button"
+                    className="btn btn-compact popover-test-btn"
+                    onClick={onFillTestData}
+                    title="Populate all fields with sample alignment text"
+                  >
+                    <FlaskConical size={13} /> Fill test data
+                  </button>
+                  <button type="button" className="btn btn-compact btn-primary" onClick={onPrint}>
+                    <Printer size={13} /> Print now
+                  </button>
+                </div>
+
+                <p className="print-paper-hint">
+                  <strong>Letter · 8.5 × 11 in</strong> · Scale 100% · Margins none · Headers off
+                </p>
+              </div>
+            )}
+          </div>
+
+          <button type="button" className="btn btn-compact btn-primary" onClick={onPrint} title="Print or Save as PDF (Ctrl+P)">
+            <Printer size={14} />
+            <span>
+              {settings.printMode === 'data-only'
+                ? 'Print data'
+                : settings.printMode === 'test-boxes'
+                  ? 'Print test'
+                  : 'Print form'}
+            </span>
           </button>
-
-          <button
-            type="button"
-            className={`btn ${settings.editLabels ? 'active-toggle' : ''}`}
-            onClick={() => onUpdateSettings({ editLabels: !settings.editLabels })}
-            title="Make all static form headings, labels, and captions editable"
-          >
-            <FileEdit size={14} /> Edit Labels{settings.editLabels ? ': ON' : ''}
-          </button>
-
-          <div className="toolbar-divider" />
-
-          <select
-            className="select-control"
-            value={String(settings.zoom)}
-            onChange={(e) => onUpdateSettings({ zoom: Number(e.target.value) })}
-            aria-label="Zoom"
-            title="Zoom"
-          >
-            <option value="0.8">80%</option>
-            <option value="0.9">90%</option>
-            <option value="1">100%</option>
-            <option value="1.15">115%</option>
-            <option value="1.3">130%</option>
-          </select>
         </div>
       </div>
 
-      {settings.showCalibration && (
-        <div className="calibration-bar">
-          <div className="toolbar-group">
-            <span className="cal-title">Print Mode:</span>
-            <select
-              className="select-control"
-              value={settings.printMode}
-              onChange={(e) => onUpdateSettings({ printMode: e.target.value as PrintMode })}
-              aria-label="Print mode"
-              title="Choose what prints: Data Only, Red Test Rectangles with Data, or Full Form"
-            >
-              <option value="data-only">Data Only (Pre-Printed Paper)</option>
-              <option value="test-boxes">Test Boxes + Data (Red Rectangles)</option>
-              <option value="full-form">Full Form (Blank Paper)</option>
-            </select>
-
-            <div className="toolbar-divider" />
-
-            <label className="cal-control" title="Move printed text Left (-) or Right (+) in mm">
-              <span>X (mm)</span>
-              <input
-                type="number"
-                step="0.5"
-                value={calibration.offsetX}
-                onChange={(e) => onUpdateCalibration({ offsetX: Number(e.target.value) || 0 })}
-              />
-            </label>
-
-            <label className="cal-control" title="Move printed text Up (-) or Down (+) in mm">
-              <span>Y (mm)</span>
-              <input
-                type="number"
-                step="0.5"
-                value={calibration.offsetY}
-                onChange={(e) => onUpdateCalibration({ offsetY: Number(e.target.value) || 0 })}
-              />
-            </label>
-
-            <label className="cal-control" title="Horizontal stretch/shrink (%)">
-              <span>Scale X%</span>
-              <input
-                type="number"
-                step="0.5"
-                min="80"
-                max="120"
-                value={calibration.scaleX}
-                onChange={(e) => onUpdateCalibration({ scaleX: Number(e.target.value) || 100 })}
-              />
-            </label>
-
-            <label className="cal-control" title="Vertical stretch/shrink (%)">
-              <span>Scale Y%</span>
-              <input
-                type="number"
-                step="0.5"
-                min="80"
-                max="120"
-                value={calibration.scaleY}
-                onChange={(e) => onUpdateCalibration({ scaleY: Number(e.target.value) || 100 })}
-              />
-            </label>
-
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={onResetCalibration}
-              title="Reset X/Y offsets and scale to 0mm / 100%"
-            >
-              Reset Align
-            </button>
-          </div>
-
-          <div className="toolbar-group">
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={onFillTestData}
-              title="Fill all fields with sample text to test alignment on pre-printed Letter paper (8.5 × 11 inches)"
-            >
-              <FlaskConical size={13} /> Fill Test Data
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm btn-primary"
-              onClick={onPrint}
-              title="Print / Save PDF using current mode & alignment"
-            >
-              <Printer size={13} /> Test Print
-            </button>
-          </div>
-          <p className="print-paper-hint">
-            Paper: <strong>Letter · 8.5 × 11 in</strong>. Print at 100% / Actual size, with no margins and headers/footers off.
-          </p>
-        </div>
-      )}
-
       {settings.editLabels && (
         <div className="mode-banner">
-          <FolderOpen size={13} style={{ verticalAlign: '-2px', marginRight: 6 }} />
-          <strong>Edit Labels Mode is ON:</strong> Click any highlighted form heading, field label, or signatory caption to customize it.
+          <FileEdit size={13} /> <strong>Editing labels.</strong> Click any highlighted heading or field label to customize it.
         </div>
       )}
     </header>

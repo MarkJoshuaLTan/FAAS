@@ -1,0 +1,1324 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Screen-Only Neumorphism Theme (Dark & Light) · Acid Mint (#B7FF72)
+   Physical form geometry, document fonts, and @media print stay in editor.css
+   ========================================================================== */
+@media screen {
+  /* ------------------------------------------------------------------------
+     Dark Mode (Default) — Pure Neutral Gray Neumorphism + Acid Mint (#B7FF72)
+     ------------------------------------------------------------------------ */
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ui-font: 'Inter', 'Segoe UI', sans-serif;
+
+    /* Pure neutral dark gray surfaces (zero green/blue tint) */
+    --ui-canvas: #1a1a1a;
+    --ui-surface: #222222;
+    --ui-surface-elevated: #262626;
+    --ui-inset: #171717;
+    --ui-raised: #262626;
+    --ui-hover: #2d2d2d;
+    --ui-active: #1c1c1c;
+
+    /* Subtle structural hairlines */
+    --ui-border: rgba(255, 255, 255, 0.06);
+    --ui-border-strong: rgba(183, 255, 114, 0.24);
+    --ui-input-border: rgba(255, 255, 255, 0.12);
+
+    /* Typography */
+    --ui-text: #f0f0f0;
+    --ui-muted: #a0a0a0;
+
+    /* Main Brand Color — Acid Mint (#B7FF72) */
+    --ui-primary: #b7ff72;
+    --ui-primary-hover: #c6ff8e;
+    --ui-primary-pressed: #9ee856;
+    --ui-primary-ink: #11180a;
+    --ui-accent: #b7ff72;
+    --ui-accent-text: #b7ff72;
+    --ui-accent-tint: rgba(183, 255, 114, 0.14);
+    --ui-accent-ring: rgba(183, 255, 114, 0.36);
+
+    /* Semantic */
+    --ui-danger: #ff9c9c;
+    --ui-danger-bg: #362124;
+    --ui-danger-border: rgba(255, 156, 156, 0.32);
+    --success: #b7ff72;
+
+    /* Neumorphic dual-directional shadows (Pure Neutral Dark Gray) */
+    --neu-out: 5px 5px 12px rgba(8, 8, 8, 0.78), -4px -4px 10px rgba(56, 56, 56, 0.40);
+    --neu-out-sm: 3px 3px 7px rgba(8, 8, 8, 0.72), -2px -2px 6px rgba(56, 56, 56, 0.36);
+    --neu-in: inset 3px 3px 7px rgba(6, 6, 6, 0.84), inset -2px -2px 6px rgba(56, 56, 56, 0.32);
+    --neu-in-sm: inset 2px 2px 5px rgba(6, 6, 6, 0.78), inset -2px -2px 5px rgba(56, 56, 56, 0.28);
+    --neu-primary-shadow: 3px 3px 9px rgba(8, 8, 8, 0.65), -2px -2px 6px rgba(183, 255, 114, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    --neu-popover-shadow: 10px 14px 32px rgba(5, 5, 5, 0.78), -4px -4px 14px rgba(56, 56, 56, 0.25);
+    --neu-sheet-shadow: 10px 14px 34px rgba(5, 5, 5, 0.72), -6px -6px 18px rgba(52, 52, 52, 0.28);
+
+    /* Legacy variable bridges */
+    --bg-canvas: var(--ui-canvas);
+    --bg-toolbar: var(--ui-surface);
+    --border-ui: var(--ui-border);
+    --text-ui: var(--ui-text);
+    --text-muted: var(--ui-muted);
+    --accent: var(--ui-accent);
+    --accent-hover: var(--ui-primary-hover);
+    --accent-soft: var(--ui-accent-tint);
+    --danger: var(--ui-danger);
+    --danger-soft: var(--ui-danger-bg);
+
+    scrollbar-color: #525252 var(--ui-canvas);
+  }
+
+  /* ------------------------------------------------------------------------
+     Light Mode — Pure Slightly-White Neumorphism + Acid Mint (#B7FF72)
+     ------------------------------------------------------------------------ */
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Pure slightly-white neutral surfaces (zero green/blue tint) */
+    --ui-canvas: #f0f0f0;
+    --ui-surface: #f5f5f5;
+    --ui-surface-elevated: #f8f8f8;
+    --ui-inset: #eaeaea;
+    --ui-raised: #f5f5f5;
+    --ui-hover: #fafafa;
+    --ui-active: #ededed;
+
+    /* Subtle structural hairlines */
+    --ui-border: rgba(0, 0, 0, 0.06);
+    --ui-border-strong: rgba(42, 97, 8, 0.26);
+    --ui-input-border: rgba(0, 0, 0, 0.13);
+
+    /* Typography */
+    --ui-text: #191919;
+    --ui-muted: #606060;
+
+    /* Main Brand Color — Acid Mint (#B7FF72) + High-contrast Forest Ink */
+    --ui-primary: #b7ff72;
+    --ui-primary-hover: #c5ff8c;
+    --ui-primary-pressed: #a2ec5b;
+    --ui-primary-ink: #11180a;
+    --ui-accent: #b7ff72;
+    --ui-accent-text: #275a08;
+    --ui-accent-tint: rgba(183, 255, 114, 0.45);
+    --ui-accent-ring: rgba(66, 145, 14, 0.32);
+
+    /* Semantic */
+    --ui-danger: #b91c1c;
+    --ui-danger-bg: #f8e5e5;
+    --ui-danger-border: rgba(185, 28, 28, 0.26);
+    --success: #2c7a12;
+
+    /* Neumorphic dual-directional shadows (Pure Slightly-White) */
+    --neu-out: 5px 5px 12px rgba(182, 182, 182, 0.50), -5px -5px 12px rgba(255, 255, 255, 0.96);
+    --neu-out-sm: 3px 3px 7px rgba(182, 182, 182, 0.46), -3px -3px 7px rgba(255, 255, 255, 0.95);
+    --neu-in: inset 3px 3px 6px rgba(182, 182, 182, 0.48), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
+    --neu-in-sm: inset 2px 2px 5px rgba(182, 182, 182, 0.44), inset -2px -2px 5px rgba(255, 255, 255, 0.94);
+    --neu-primary-shadow: 3px 3px 8px rgba(170, 170, 170, 0.52), -2px -2px 6px rgba(255, 255, 255, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.70);
+    --neu-popover-shadow: 10px 14px 30px rgba(160, 160, 160, 0.36), -6px -6px 16px rgba(255, 255, 255, 0.92);
+    --neu-sheet-shadow: 10px 14px 32px rgba(160, 160, 160, 0.34), -6px -6px 16px rgba(255, 255, 255, 0.92);
+
+    scrollbar-color: #bdbdbd var(--ui-canvas);
+  }
+
+  /* Browser surface theming */
+  ::selection {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+  }
+
+  html, body {
+    background: var(--ui-canvas);
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .editor-toolbar, .records-sidebar, .sketch-modal, .toast {
+    font-family: var(--ui-font);
+  }
+
+  .editor-toolbar :is(button, input, select),
+  .records-sidebar :is(button, input, select),
+  .sketch-modal-header :is(button, input, select),
+  .sketch-edit-btn {
+    font-family: var(--ui-font);
+  }
+
+  :is(button, select, summary) { -webkit-tap-highlight-color: transparent; }
+
+  :is(.editor-toolbar, .records-sidebar, .sketch-modal) :is(button, input, select):focus-visible,
+  .record-card:focus-visible, .sketch-edit-btn:focus-visible {
+    outline: 2px solid var(--ui-accent-text);
+    outline-offset: 2px;
+  }
+
+  /* ========================================================================
+     Unified Single-Row Neumorphic Command Bar (52px tall)
+     ======================================================================== */
+  .editor-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ui-surface);
+    border-bottom: 1px solid var(--ui-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  }
+
+  :root[data-theme="light"] .editor-toolbar {
+    box-shadow: 0 4px 14px rgba(160, 166, 178, 0.28);
+  }
+
+  .toolbar-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 16px;
+  }
+
+  .toolbar-zone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .zone-doc {
+    flex: 1 1 0;
+    justify-content: flex-start;
+  }
+
+  /* Recessed Neumorphic Formatting Tray */
+  .zone-format {
+    flex: 0 0 auto;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: 11px;
+    padding: 3px 5px;
+    gap: 2px;
+    box-shadow: var(--neu-in-sm);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .zone-format.is-field-active {
+    border-color: var(--ui-accent-ring);
+  }
+
+  .zone-actions {
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+
+  .utility-cluster {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Document title input */
+  .doc-title-input {
+    width: clamp(110px, 12vw, 178px);
+    height: 32px;
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ui-text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    text-overflow: ellipsis;
+    transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+  }
+
+  .doc-title-input:hover {
+    background: var(--ui-inset);
+    box-shadow: var(--neu-in-sm);
+  }
+
+  .doc-title-input:focus {
+    outline: none;
+    background: var(--ui-inset);
+    border-color: var(--ui-accent-ring);
+    box-shadow: var(--neu-in-sm);
+  }
+
+  /* Neumorphic Segmented Control (Recessed Trough + Extruded Acid Mint Active Tab) */
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+    box-shadow: var(--neu-in-sm);
+    flex-shrink: 0;
+  }
+
+  .segmented-btn {
+    border: none;
+    background: transparent;
+    color: var(--ui-muted);
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms, box-shadow 150ms;
+  }
+
+  .segmented-btn:hover {
+    color: var(--ui-text);
+  }
+
+  .segmented-btn.active {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+    box-shadow: var(--neu-primary-shadow);
+  }
+
+  /* Soft-Extruded Neumorphic Buttons */
+  .btn, .select-control, .sketch-btn, .sketch-edit-btn {
+    background: var(--ui-raised);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    border-radius: 9px;
+    font-weight: 500;
+    box-shadow: var(--neu-out-sm);
+    transition: background-color 140ms, border-color 140ms, color 140ms, box-shadow 140ms, opacity 140ms;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .btn-compact {
+    height: 32px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+
+  .btn-ghost {
+    background: var(--ui-surface);
+    border-color: transparent;
+    color: var(--ui-muted);
+    box-shadow: none;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--ui-raised);
+    border-color: var(--ui-border);
+    color: var(--ui-text);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  .btn.icon-only {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .btn.btn-sm {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .btn:disabled {
+    opacity: 0.36;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .btn:hover:not(:disabled),
+  .sketch-btn:hover,
+  .sketch-edit-btn:hover,
+  .select-control:hover {
+    background: var(--ui-hover);
+    border-color: var(--ui-input-border);
+    color: var(--ui-text);
+  }
+
+  .btn:active:not(:disabled):not(.btn-primary) {
+    box-shadow: var(--neu-in-sm);
+  }
+
+  /* Pressed-in Active Toggle with Acid Mint Accent */
+  .btn.active-toggle,
+  .sketch-btn.active,
+  .sketch-btn-max {
+    background: var(--ui-active);
+    border-color: var(--ui-accent-ring);
+    color: var(--ui-accent-text);
+    box-shadow: var(--neu-in-sm);
+  }
+
+  /* Theme Toggle Button */
+  .theme-toggle-btn {
+    color: var(--ui-accent-text);
+  }
+
+  /* Acid Mint Primary Hardware-Key CTA */
+  .btn-primary {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+    border-color: rgba(17, 26, 9, 0.14);
+    font-weight: 700;
+    box-shadow: var(--neu-primary-shadow);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+    border-color: rgba(17, 26, 9, 0.18);
+    color: var(--ui-primary-ink);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    background: var(--ui-primary-pressed);
+    box-shadow: inset 2px 2px 5px rgba(20, 45, 5, 0.35);
+  }
+
+  .btn-danger, .sketch-btn.remove {
+    color: var(--ui-danger);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--ui-danger-bg);
+    color: var(--ui-danger);
+    border-color: var(--ui-danger-border);
+  }
+
+  /* Inline Formatting Toolbelt Controls */
+  .tool-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ui-text);
+    cursor: pointer;
+    transition: background-color 120ms, border-color 120ms, box-shadow 120ms, opacity 120ms;
+  }
+
+  .tool-btn-xs {
+    width: 22px;
+    height: 24px;
+  }
+
+  .tool-btn:hover:not(:disabled) {
+    background: var(--ui-raised);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  .tool-btn.active-toggle {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+    border-color: rgba(17, 26, 9, 0.14);
+    box-shadow: var(--neu-primary-shadow);
+  }
+
+  .tool-btn:disabled {
+    opacity: 0.34;
+    cursor: default;
+  }
+
+  .tool-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--ui-input-border);
+    margin: 0 4px;
+    flex-shrink: 0;
+  }
+
+  .font-size-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 2px;
+  }
+
+  .font-size-val {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ui-text);
+    min-width: 34px;
+    text-align: center;
+  }
+
+  .state-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--ui-inset);
+    color: var(--ui-muted);
+    box-shadow: var(--neu-in-sm);
+    line-height: 1.35;
+  }
+
+  .state-pill.on {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+    box-shadow: none;
+  }
+
+  .select-control {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .select-compact {
+    height: 32px;
+    padding: 0 7px;
+    font-size: 11.5px;
+    background: var(--ui-surface);
+    border-color: transparent;
+    color: var(--ui-muted);
+    box-shadow: none;
+  }
+
+  .select-compact:hover {
+    background: var(--ui-raised);
+    border-color: var(--ui-border);
+    color: var(--ui-text);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  .toolbar-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--ui-input-border);
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+
+  .save-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ui-muted);
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  .save-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    flex-shrink: 0;
+  }
+
+  .save-dot.saving {
+    background: #d97706;
+  }
+
+  /* ========================================================================
+     Floating Neumorphic Print Setup Popover
+     ======================================================================== */
+  .print-setup-anchor {
+    position: relative;
+  }
+
+  .cal-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ui-primary);
+    border: 1px solid var(--ui-primary-ink);
+  }
+
+  .print-popover {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 336px;
+    background: var(--ui-surface-elevated);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    box-shadow: var(--neu-popover-shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    z-index: 250;
+  }
+
+  .popover-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .popover-header strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ui-text);
+  }
+
+  .popover-header span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ui-muted);
+    margin-top: 2px;
+  }
+
+  .popover-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .popover-section-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .popover-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ui-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .popover-select {
+    width: 100%;
+    height: 34px;
+    background: var(--ui-inset);
+    border-color: var(--ui-border);
+    box-shadow: var(--neu-in-sm);
+  }
+
+  .link-reset-btn {
+    border: none;
+    background: transparent;
+    color: var(--ui-accent-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .link-reset-btn:hover:not(:disabled) {
+    background: var(--ui-accent-tint);
+  }
+
+  .link-reset-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cal-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ui-muted);
+  }
+
+  .cal-cell input {
+    width: 100%;
+    height: 32px;
+    padding: 0 9px;
+    background: var(--ui-inset);
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    color: var(--ui-text);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--neu-in-sm);
+  }
+
+  .cal-cell input:focus {
+    outline: none;
+    border-color: var(--ui-accent-ring);
+  }
+
+  .popover-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ui-border);
+  }
+
+  .popover-test-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .print-paper-hint {
+    margin: 0;
+    color: var(--ui-muted);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .print-paper-hint strong {
+    color: var(--ui-text);
+    font-weight: 600;
+  }
+
+  .mode-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--ui-accent-tint);
+    color: var(--ui-text);
+    border-top: 1px solid var(--ui-accent-ring);
+    padding: 6px 14px;
+    font-size: 11.5px;
+  }
+
+  /* ========================================================================
+     Workspace Canvas & FAAS Paper Sheet (Dark & Light Adaptations)
+     ======================================================================== */
+  .editor-body {
+    min-width: 0;
+  }
+
+  .workspace {
+    min-width: 0;
+    padding: 18px 20px 48px;
+    align-items: safe center;
+  }
+
+  .sheet-wrapper {
+    flex-shrink: 0;
+  }
+
+  /* Dark mode sheet surface (pure neutral gray) */
+  :root .faas-sheet,
+  :root[data-theme="dark"] .faas-sheet {
+    color-scheme: dark;
+    background: #222222;
+    color: #f0f0f0;
+    border-radius: 6px;
+    box-shadow: var(--neu-sheet-shadow);
+    --form-border: 1px solid #606060;
+    --form-outer-border: 2px solid #868686;
+    --field-hover: rgba(255, 255, 255, 0.05);
+    --field-focus: rgba(255, 255, 255, 0.09);
+  }
+
+  :root .form-frame,
+  :root[data-theme="dark"] .form-frame {
+    background: #222222;
+  }
+
+  :root .building-grid,
+  :root[data-theme="dark"] .building-grid {
+    stroke: #868686;
+  }
+
+  :root .faas-sheet :is(.f-input, .f-textarea, .sketch-textbox-readonly, .lbl, .sketch-footer-note),
+  :root[data-theme="dark"] .faas-sheet :is(.f-input, .f-textarea, .sketch-textbox-readonly, .lbl, .sketch-footer-note) {
+    color: #f0f0f0;
+    caret-color: #ffffff;
+  }
+
+  :root .faas-sheet .f-input::placeholder,
+  :root .faas-sheet .f-textarea::placeholder,
+  :root[data-theme="dark"] .faas-sheet .f-input::placeholder,
+  :root[data-theme="dark"] .faas-sheet .f-textarea::placeholder {
+    color: #808080;
+  }
+
+  :root .faas-sheet .sig-slot input.sig-name-input,
+  :root[data-theme="dark"] .faas-sheet .sig-slot input.sig-name-input {
+    border-bottom-color: #868686;
+  }
+
+  :root .faas-sheet :is(.sketch-svg-readonly, .sketch-svg-layer) [stroke="#111111"],
+  :root[data-theme="dark"] .faas-sheet :is(.sketch-svg-readonly, .sketch-svg-layer) [stroke="#111111"] {
+    stroke: #f0f0f0;
+  }
+
+  :root .sketch-drawing-img,
+  :root .sketch-canvas,
+  :root[data-theme="dark"] .sketch-drawing-img,
+  :root[data-theme="dark"] .sketch-canvas {
+    filter: invert(1);
+  }
+
+  /* Light mode sheet surface (crisp white real paper on soft sage desk) */
+  :root[data-theme="light"] .faas-sheet {
+    color-scheme: light;
+    background: #ffffff;
+    color: #000000;
+    border-radius: 6px;
+    box-shadow: var(--neu-sheet-shadow);
+    --form-border: 1px solid #111111;
+    --form-outer-border: 2px solid #111111;
+    --field-hover: rgba(0, 0, 0, 0.04);
+    --field-focus: rgba(0, 0, 0, 0.06);
+  }
+
+  :root[data-theme="light"] .form-frame {
+    background: #ffffff;
+  }
+
+  :root[data-theme="light"] .building-grid {
+    stroke: #111111;
+  }
+
+  :root[data-theme="light"] .faas-sheet :is(.f-input, .f-textarea, .sketch-textbox-readonly, .lbl, .sketch-footer-note) {
+    color: #000000;
+    caret-color: #111111;
+  }
+
+  :root[data-theme="light"] .faas-sheet .f-input::placeholder,
+  :root[data-theme="light"] .faas-sheet .f-textarea::placeholder {
+    color: #9aa596;
+  }
+
+  :root[data-theme="light"] .faas-sheet .sig-slot input.sig-name-input {
+    border-bottom-color: #111111;
+  }
+
+  :root[data-theme="light"] .faas-sheet :is(.sketch-svg-readonly, .sketch-svg-layer) [stroke="#111111"] {
+    stroke: #111111;
+  }
+
+  :root[data-theme="light"] .sketch-drawing-img,
+  :root[data-theme="light"] .sketch-canvas {
+    filter: none;
+  }
+
+  /* Subtle neutral focus ring on active form inputs */
+  :root .faas-sheet .f-input:focus,
+  :root .faas-sheet .f-textarea:focus,
+  :root .faas-sheet .f-input.is-active-field,
+  :root .faas-sheet .f-textarea.is-active-field,
+  :root[data-theme="dark"] .faas-sheet .f-input:focus,
+  :root[data-theme="dark"] .faas-sheet .f-textarea:focus,
+  :root[data-theme="dark"] .faas-sheet .f-input.is-active-field,
+  :root[data-theme="dark"] .faas-sheet .f-textarea.is-active-field {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  }
+
+  :root[data-theme="light"] .faas-sheet .f-input:focus,
+  :root[data-theme="light"] .faas-sheet .f-textarea:focus,
+  :root[data-theme="light"] .faas-sheet .f-input.is-active-field,
+  :root[data-theme="light"] .faas-sheet .f-textarea.is-active-field {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.32);
+  }
+
+  .sketch-edit-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    height: 30px;
+    padding: 0 10px;
+    font-family: var(--ui-font);
+    background: var(--ui-raised);
+    border-color: var(--ui-border);
+    color: var(--ui-text);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  .sketch-edit-btn:hover {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+    border-color: rgba(17, 26, 9, 0.14);
+  }
+
+  .sketch-edit-btn.has-content { opacity: 1; }
+  .print-test-boxes :is(.form-frame, .f-input:not([data-preprinted="1"]), .f-textarea, .sketch-preview-wrap, .tax-check) { outline-color: #f06060; }
+  .edit-labels-mode [data-editable-label] { background: var(--ui-accent-tint); outline-color: var(--ui-accent-text); }
+  .edit-labels-mode [data-editable-label]:focus { background: var(--ui-primary); color: var(--ui-primary-ink) !important; }
+
+  /* ========================================================================
+     Neumorphic Records Sidebar
+     ======================================================================== */
+  .records-sidebar {
+    background: var(--ui-surface);
+    padding: 16px 14px;
+    gap: 16px;
+    width: 262px;
+    border-right: 1px solid var(--ui-border);
+  }
+
+  .sidebar-header h3 {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--ui-muted);
+  }
+
+  .sidebar-list {
+    gap: 10px;
+    padding: 2px 4px;
+  }
+
+  .record-card {
+    background: var(--ui-raised);
+    padding: 11px 12px;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    box-shadow: var(--neu-out-sm);
+    transition: box-shadow 140ms, border-color 140ms, background-color 140ms;
+  }
+
+  .record-card:hover {
+    background: var(--ui-hover);
+  }
+
+  .record-card.active {
+    background: var(--ui-active);
+    border-color: var(--ui-accent-ring);
+    box-shadow: var(--neu-in-sm);
+  }
+
+  .record-title { display: block; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--ui-text); }
+  .record-select { display: block; width: 100%; border: 0; padding: 0; background: transparent; color: inherit; text-align: left; font-family: var(--ui-font); cursor: pointer; }
+  .record-meta { display: block; font-size: 11px; line-height: 1.45; margin-top: 3px; color: var(--ui-muted); }
+
+  .record-pill {
+    padding: 2px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    border-radius: 999px;
+  }
+
+  .record-pill.building {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+  }
+
+  .record-pill.land {
+    background: var(--ui-inset);
+    color: var(--ui-accent-text);
+    border: 1px solid var(--ui-accent-ring);
+  }
+
+  .icon-mini { min-width: 26px; min-height: 26px; color: var(--ui-muted); border-radius: 6px; }
+  .icon-mini:hover { background: var(--ui-hover); color: var(--ui-text); }
+
+  /* ========================================================================
+     Neumorphic Sketch Modal & Toast
+     ======================================================================== */
+  .sketch-modal-backdrop { background: rgba(12, 15, 11, 0.72); backdrop-filter: blur(5px); }
+  .sketch-modal { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 16px; box-shadow: var(--neu-popover-shadow); }
+  .sketch-modal-header { background: var(--ui-surface); padding: 10px 14px; border-bottom: 1px solid var(--ui-border); }
+  .sketch-modal-body { background: var(--ui-canvas); }
+
+  :root .sketch-modal-paper,
+  :root[data-theme="dark"] .sketch-modal-paper {
+    background: #222222;
+    border-color: #707070;
+    box-shadow: var(--neu-out);
+  }
+
+  :root[data-theme="light"] .sketch-modal-paper {
+    background: #ffffff;
+    border-color: #111111;
+    box-shadow: var(--neu-out);
+  }
+
+  .sketch-btn-lg { height: 32px; font-size: 12px; padding: 0 10px; }
+
+  :root .sketch-modal .sketch-svg-layer [stroke="#111111"],
+  :root[data-theme="dark"] .sketch-modal .sketch-svg-layer [stroke="#111111"] { stroke: #eef3ea; }
+  :root .sketch-modal :is(.sketch-textbox-display, .sketch-textbox-input),
+  :root[data-theme="dark"] .sketch-modal :is(.sketch-textbox-display, .sketch-textbox-input) { color: #eef3ea; caret-color: var(--ui-primary); }
+
+  :root[data-theme="light"] .sketch-modal .sketch-svg-layer [stroke="#111111"] { stroke: #111111; }
+  :root[data-theme="light"] .sketch-modal :is(.sketch-textbox-display, .sketch-textbox-input) { color: #111111; caret-color: #275a08; }
+
+  .sketch-textbox:hover, .sketch-textbox.focused { background: var(--ui-raised); border-color: var(--ui-accent-text); box-shadow: var(--neu-out-sm); }
+  .sketch-textbox-del { color: var(--ui-danger); }
+  .sketch-textbox-del:hover { background: var(--ui-danger-bg); }
+  .sketch-tools { background: var(--ui-surface); border-color: var(--ui-border); }
+  .svg-handle { fill: var(--ui-primary); stroke: var(--ui-primary-ink); }
+
+  /* ========================================================================
+     Custom Neumorphic Dropdown Menu (Replaces Native OS <select>)
+     ======================================================================== */
+  .neu-select {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .neu-select-full {
+    width: 100%;
+  }
+
+  .neu-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 84px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms, border-color 140ms, box-shadow 140ms;
+  }
+
+  .neu-select-raised {
+    background: var(--ui-raised);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  .neu-select-raised:hover {
+    background: var(--ui-hover);
+    border-color: var(--ui-input-border);
+  }
+
+  .neu-select-inset {
+    height: 34px;
+    background: var(--ui-inset);
+    box-shadow: var(--neu-in-sm);
+  }
+
+  .neu-select-inset:hover,
+  .neu-select.is-open .neu-select-trigger {
+    border-color: var(--ui-accent-ring);
+  }
+
+  .neu-select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .neu-select-chevron {
+    flex-shrink: 0;
+    color: var(--ui-muted);
+    transition: transform 160ms ease, color 140ms ease;
+  }
+
+  .neu-select.is-open .neu-select-chevron {
+    transform: rotate(180deg);
+    color: var(--ui-accent-text);
+  }
+
+  .neu-select-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--ui-surface-elevated);
+    border: 1px solid var(--ui-border);
+    border-radius: 11px;
+    box-shadow: var(--neu-popover-shadow);
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .neu-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 9px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+  }
+
+  .neu-select-option:hover {
+    background: var(--ui-hover);
+  }
+
+  .neu-select-option.is-selected {
+    background: var(--ui-primary);
+    color: var(--ui-primary-ink);
+    font-weight: 600;
+    box-shadow: var(--neu-primary-shadow);
+  }
+
+  /* ========================================================================
+     Floating Word-Style Neumorphic Zoom Slider (Bottom-Right)
+     ======================================================================== */
+  .zoom-bar {
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    z-index: 140;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px 0 8px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    box-shadow: var(--neu-out);
+  }
+
+  .zoom-step-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ui-muted);
+    cursor: pointer;
+    transition: background-color 140ms, color 140ms, box-shadow 140ms;
+  }
+
+  .zoom-step-btn:hover:not(:disabled) {
+    background: var(--ui-hover);
+    color: var(--ui-text);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  .zoom-step-btn:active:not(:disabled) {
+    box-shadow: var(--neu-in-sm);
+  }
+
+  .zoom-step-btn:disabled {
+    opacity: 0.34;
+    cursor: default;
+  }
+
+  .zoom-slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 116px;
+    height: 20px;
+  }
+
+  .zoom-center-tick {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    background: var(--ui-input-border);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+
+  .zoom-slider {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 5px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--ui-primary) 0%,
+      var(--ui-primary) var(--zoom-fill, 50%),
+      var(--ui-inset) var(--zoom-fill, 50%),
+      var(--ui-inset) 100%
+    );
+    box-shadow: var(--neu-in-sm);
+    cursor: pointer;
+  }
+
+  .zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ui-primary);
+    border: 2px solid var(--ui-surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+    cursor: grab;
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  .zoom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    background: var(--ui-primary-hover);
+  }
+
+  .zoom-slider::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+  }
+
+  .zoom-slider::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ui-primary);
+    border: 2px solid var(--ui-surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+    cursor: grab;
+  }
+
+  .zoom-pct-btn {
+    border: none;
+    background: transparent;
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: right;
+    transition: background-color 140ms, color 140ms;
+  }
+
+  .zoom-pct-btn:hover {
+    background: var(--ui-inset);
+    color: var(--ui-accent-text);
+  }
+
+  .toast {
+    bottom: 62px;
+    right: 18px;
+    background: var(--ui-surface-elevated);
+    color: var(--ui-text);
+    border: 1px solid var(--ui-accent-ring);
+    border-radius: 10px;
+    box-shadow: var(--neu-popover-shadow);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ========================================================================
+     Responsive Breakpoints
+     ======================================================================== */
+  @media (max-width: 1360px) {
+    .save-label { display: none; }
+    .hide-md { display: none; }
+  }
+
+  @media (max-width: 1120px) {
+    .toolbar-bar {
+      flex-wrap: wrap;
+      padding: 7px 12px;
+      gap: 7px 10px;
+    }
+    .zone-doc {
+      flex: 1 1 auto;
+      order: 1;
+    }
+    .zone-actions {
+      flex: 0 0 auto;
+      order: 2;
+    }
+    .zone-format {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hide-sm { display: none; }
+    .toolbar-bar { padding: 7px 10px; gap: 6px; }
+    .doc-title-input { width: min(170px, 44vw); font-size: 15px; }
+    .segmented-btn { padding: 0 9px; font-size: 11.5px; }
+    .zone-actions { width: 100%; justify-content: space-between; }
+    .save-status, .toolbar-divider { display: none; }
+    .zone-format { justify-content: space-between; overflow-x: auto; }
+    .tool-sep { display: none; }
+    .print-popover {
+      position: fixed;
+      top: 58px;
+      left: 10px;
+      right: 10px;
+      width: auto;
+    }
+    .workspace { padding: 12px 10px 36px; }
+    .editor-body { flex-direction: column; }
+    .records-sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--ui-border); }
+    .sidebar-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); max-height: 240px; }
+    .sketch-modal-backdrop { padding: 6px; }
+    .sketch-modal { width: 100%; height: 96dvh; }
+    .sketch-modal-header { padding: 8px; }
+    .sketch-modal-body { padding: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
+  }
+
+  @media (forced-colors: active) {
+    :root { --ui-text: CanvasText; --ui-muted: CanvasText; --ui-accent: Highlight; --ui-surface: Canvas; --ui-raised: Canvas; --ui-canvas: Canvas; --ui-border: ButtonText; --ui-input-border: ButtonText; }
+    .segmented-btn.active { outline: 2px solid Highlight; }
+    .btn-primary { color: HighlightText; background: Highlight; border-color: Highlight; }
+    .faas-sheet, .form-frame { background: Canvas; color: CanvasText; }
+    .faas-sheet :is(.f-input, .f-textarea, .sketch-textbox-readonly) { color: CanvasText; }
+    .building-grid { stroke: CanvasText; }
+  }
+}

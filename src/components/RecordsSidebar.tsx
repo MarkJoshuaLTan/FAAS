@@ -21,13 +21,13 @@ export function RecordsSidebar({
   return (
     <aside className="records-sidebar no-print" aria-label="Saved FAAS Records">
       <div className="sidebar-header">
-        <h3>Saved Records ({documents.length})</h3>
+        <h3>Records ({documents.length})</h3>
         <div className="sidebar-new-btns">
           <button type="button" className="btn btn-sm" onClick={() => onCreate('building')}>
-            <FilePlus2 size={13} /> + Building
+            <FilePlus2 size={13} /> New Building
           </button>
           <button type="button" className="btn btn-sm" onClick={() => onCreate('land')}>
-            <FilePlus2 size={13} /> + Land
+            <FilePlus2 size={13} /> New Land
           </button>
         </div>
       </div>
@@ -41,7 +41,6 @@ export function RecordsSidebar({
             <div
               key={doc.id}
               className={`record-card ${isActive ? 'active' : ''}`}
-              onClick={() => onSelect(doc.id)}
             >
               <div className="record-card-top">
                 <span className={`record-pill ${doc.formType}`}>
@@ -52,6 +51,7 @@ export function RecordsSidebar({
                     type="button"
                     className="icon-mini"
                     title="Duplicate"
+                    aria-label={`Duplicate ${doc.title}`}
                     onClick={() => onDuplicate(doc.id)}
                   >
                     <Copy size={12} />
@@ -60,16 +60,18 @@ export function RecordsSidebar({
                     type="button"
                     className="icon-mini danger"
                     title="Delete"
+                    aria-label={`Delete ${doc.title}`}
                     onClick={() => onDelete(doc.id)}
                   >
                     <Trash2 size={12} />
                   </button>
                 </div>
               </div>
-              <div className="record-title">{doc.title}</div>
-              <div className="record-meta">
-                {td ? `TD: ${td}` : owner ? owner : 'Blank draft'}
-              </div>
+              <button type="button" className="record-select" onClick={() => onSelect(doc.id)}
+                aria-label={`Open ${doc.title}`} aria-pressed={isActive}>
+                <span className="record-title">{doc.title}</span>
+                <span className="record-meta">{td ? `TD: ${td}` : owner ? owner : 'Blank draft'}</span>
+              </button>
             </div>
           );
         })}
