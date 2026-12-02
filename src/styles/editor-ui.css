@@ -12,7 +12,7 @@
    ========================================================================== */
 @media screen {
   /* ------------------------------------------------------------------------
-     Dark Mode (Default) — Pure Neutral Gray Neumorphism + Acid Mint (#B7FF72)
+     Dark Mode — Pure Neutral Gray Neumorphism + Acid Mint (#B7FF72)
      ------------------------------------------------------------------------ */
   :root,
   :root[data-theme="dark"] {
@@ -78,7 +78,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Light Mode — Pure Slightly-White Neumorphism + Acid Mint (#B7FF72)
+     Light Mode (Default) — Pure Slightly-White Neumorphism + Acid Mint (#B7FF72)
      ------------------------------------------------------------------------ */
   :root[data-theme="light"] {
     color-scheme: light;

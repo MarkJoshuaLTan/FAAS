@@ -1,11 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#181818" />
-    <style media="screen">html { color-scheme: dark; background: #181818; }</style>
+    <meta name="theme-color" content="#f0f0f0" />
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('faas_ts_editor_v1') || 'null');
+        if (saved?.settings?.theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#1a1a1a';
+        }
+      } catch {}
+    </script>
+    <style media="screen">
+      html { color-scheme: light; background: #f0f0f0; }
+      html[data-theme="dark"] { color-scheme: dark; background: #1a1a1a; }
+    </style>
     <title>FAAS Form Editor — Building &amp; Land</title>
   </head>
   <body>

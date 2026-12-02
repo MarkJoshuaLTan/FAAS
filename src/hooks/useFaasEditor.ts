@@ -31,7 +31,7 @@ const DEFAULT_SETTINGS: EditorSettings = {
   editLabels: false,
   zoom: 1,
   showSidebar: false,
-  theme: 'dark',
+  theme: 'light',
   printMode: 'data-only',
   showCalibration: true,
   calibration: {

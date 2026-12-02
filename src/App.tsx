@@ -39,6 +39,8 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', settings.theme === 'dark' ? '#1a1a1a' : '#f0f0f0');
   }, [settings.theme]);
 
   const handlePrint = () => {
