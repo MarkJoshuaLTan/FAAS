@@ -1427,6 +1427,11 @@ html, body {
 }
 
 /* Live screen preview of red test rectangles when Test Boxes mode is selected */
+.print-test-boxes .form-frame {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
 .print-test-boxes .f-input:not([data-preprinted="1"]),
 .print-test-boxes .f-textarea,
 .print-test-boxes .sketch-preview-wrap {
@@ -1544,6 +1549,11 @@ html, body {
   .print-test-boxes {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  .print-test-boxes .form-frame {
+    border: 2px solid #dc2626 !important;
+    outline: none !important;
   }
 
   .print-test-boxes .f-input:not([data-preprinted="1"]),
