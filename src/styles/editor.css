@@ -18,7 +18,7 @@
 
   --sheet-width: 210mm;
   --sheet-min-height: 297mm;
-  --sheet-padding: 8mm 9mm;
+  --sheet-padding: 13mm 12mm 12mm 12mm;
   --form-border: 1px solid #111111;
   --form-outer-border: 2px solid #111111;
   --form-font: Arial, Helvetica, "Liberation Sans", sans-serif;
@@ -500,8 +500,8 @@ html, body {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  height: 28px;
-  line-height: 28px;
+  height: 27px;
+  line-height: 27px;
   padding: 0 8px;
   border-bottom: var(--form-border);
   text-transform: uppercase;
@@ -512,13 +512,21 @@ html, body {
 .form-row {
   display: flex;
   width: 100%;
-  height: 22px;
+  height: 23px;
   border-bottom: var(--form-border);
   overflow: hidden;
 }
 
+.form-row-td {
+  height: 24px;
+}
+
 .form-row-2line {
-  height: 38px;
+  height: 45px;
+}
+
+.form-row-2line-sm {
+  height: 44px;
 }
 
 .form-row:last-child {
@@ -543,16 +551,16 @@ html, body {
 .cell-col {
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
-  gap: 1px;
+  justify-content: space-evenly;
+  gap: 2px;
   padding: 2px 5px;
 }
 
 .section-bar {
   font-size: 11px;
   font-weight: 700;
-  height: 20px;
-  line-height: 20px;
+  height: 18px;
+  line-height: 18px;
   padding: 0 6px;
   border-bottom: var(--form-border);
   letter-spacing: 0.015em;
@@ -564,8 +572,8 @@ html, body {
 .section-bar-split {
   display: flex;
   width: 100%;
-  height: 20px;
-  line-height: 20px;
+  height: 18px;
+  line-height: 18px;
   border-bottom: var(--form-border);
   font-size: 11px;
   font-weight: 700;
@@ -705,9 +713,15 @@ html, body {
 .sub-row {
   display: flex;
   border-bottom: var(--form-border);
-  height: 18px;
+  height: 17.5px;
   overflow: hidden;
   flex-shrink: 0;
+}
+
+.lbl-sc {
+  font-size: 9px;
+  min-width: 66px;
+  display: inline-block;
 }
 
 .sub-row:last-child {
@@ -1219,6 +1233,26 @@ html, body {
   text-align: center;
   text-transform: uppercase;
   font-size: 9.8px;
+  height: 20px;
+}
+
+.faas-table td {
+  height: 21px;
+}
+
+.currency-sym {
+  font-weight: 700;
+  font-size: 10.5px;
+  flex-shrink: 0;
+  min-width: 14px;
+}
+
+.pct-sym {
+  font-weight: 700;
+  font-size: 10.5px;
+  flex-shrink: 0;
+  min-width: 18px;
+  text-align: right;
 }
 
 .faas-table tr:last-child td {
@@ -1243,7 +1277,7 @@ html, body {
   display: flex;
   align-items: stretch;
   border-bottom: var(--form-border);
-  height: 22px;
+  height: 21px;
   overflow: hidden;
 }
 
@@ -1281,9 +1315,9 @@ html, body {
 }
 
 .sig-block {
-  padding: 6px 14px 4px;
+  padding: 5px 12px 3px;
   border-bottom: var(--form-border);
-  height: 152px;
+  height: 158px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1298,12 +1332,12 @@ html, body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .sig-heading {
   font-size: 9.8px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .sig-line-pair {

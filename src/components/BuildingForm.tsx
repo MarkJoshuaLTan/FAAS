@@ -94,7 +94,7 @@ export function BuildingForm({
         )}
 
         {/* TD / ARP No. & PIN */}
-        <div className="form-row">
+        <div className="form-row form-row-td">
           <div className="cell" style={{ width: '51%' }}>
             {l('b_lbl_td', 'TD / ARP No.')}
             {f('b_td_arp_no', { className: 'f-bold' })}
@@ -105,9 +105,9 @@ export function BuildingForm({
           </div>
         </div>
 
-        {/* Owner & TIN/Tel */}
+        {/* Owner & TIN/Tel (72% / 28% matching physical paper) */}
         <div className="form-row form-row-2line">
-          <div className="cell cell-col" style={{ width: '75%' }}>
+          <div className="cell cell-col" style={{ width: '72%' }}>
             <div className="field-line">
               {l('b_lbl_owner', 'OWNER:')}
               {f('b_owner', { className: 'f-bold' })}
@@ -117,21 +117,21 @@ export function BuildingForm({
               {f('b_owner_address')}
             </div>
           </div>
-          <div className="cell cell-col" style={{ width: '25%' }}>
+          <div className="cell cell-col" style={{ width: '28%' }}>
             <div className="field-line">
-              {l('b_lbl_tin1', 'TIN:')}
+              {l('b_lbl_tin1', 'TIN:', 'lbl', 'span', { minWidth: 38 })}
               {f('b_owner_tin')}
             </div>
             <div className="field-line">
-              {l('b_lbl_tel1', 'Tel. No.:')}
+              {l('b_lbl_tel1', 'Tel. No.:', 'lbl', 'span', { minWidth: 38 })}
               {f('b_owner_tel')}
             </div>
           </div>
         </div>
 
         {/* Administrator & TIN/Tel */}
-        <div className="form-row form-row-2line">
-          <div className="cell cell-col" style={{ width: '75%' }}>
+        <div className="form-row form-row-2line-sm">
+          <div className="cell cell-col" style={{ width: '72%' }}>
             <div className="field-line">
               {l('b_lbl_admin', 'Administrator :')}
               {f('b_admin')}
@@ -141,13 +141,13 @@ export function BuildingForm({
               {f('b_admin_address')}
             </div>
           </div>
-          <div className="cell cell-col" style={{ width: '25%' }}>
+          <div className="cell cell-col" style={{ width: '28%' }}>
             <div className="field-line">
-              {l('b_lbl_tin2', 'TIN:')}
+              {l('b_lbl_tin2', 'TIN:', 'lbl', 'span', { minWidth: 38 })}
               {f('b_admin_tin')}
             </div>
             <div className="field-line">
-              {l('b_lbl_tel2', 'Tel. No.:')}
+              {l('b_lbl_tel2', 'Tel. No.:', 'lbl', 'span', { minWidth: 38 })}
               {f('b_admin_tel')}
             </div>
           </div>
@@ -174,18 +174,18 @@ export function BuildingForm({
               </div>
             </div>
             <div className="sub-row" style={{ height: 19 }}>
-              <div className="sub-cell" style={{ width: '31%' }}>
+              <div className="sub-cell" style={{ width: '25%' }}>
                 {l('b_lbl_brgy', 'BARANGAY')}
               </div>
-              <div className="sub-cell" style={{ width: '69%' }}>
+              <div className="sub-cell" style={{ width: '75%' }}>
                 {f('b_loc_barangay', { className: 'f-bold f-center' })}
               </div>
             </div>
             <div className="sub-row" style={{ height: 20 }}>
-              <div className="sub-cell" style={{ width: '31%' }}>
+              <div className="sub-cell" style={{ width: '25%' }}>
                 {l('b_lbl_city', 'CITY / MUN.')}
               </div>
-              <div className="sub-cell" style={{ width: '69%' }}>
+              <div className="sub-cell" style={{ width: '75%' }}>
                 {f('b_loc_city', {
                   className: 'f-bold f-center',
                   preprinted: (doc.fields.b_loc_city || '').trim().toUpperCase() === 'PARAÑAQUE CITY'
@@ -193,10 +193,10 @@ export function BuildingForm({
               </div>
             </div>
             <div className="sub-row" style={{ height: 20 }}>
-              <div className="sub-cell" style={{ width: '31%' }}>
+              <div className="sub-cell" style={{ width: '25%' }}>
                 {l('b_lbl_prov', 'PROVINCE')}
               </div>
-              <div className="sub-cell" style={{ width: '69%' }}>
+              <div className="sub-cell" style={{ width: '75%' }}>
                 {f('b_loc_province', {
                   className: 'f-bold f-center',
                   preprinted: (doc.fields.b_loc_province || '').trim().toUpperCase() === 'METRO MANILA'
@@ -215,16 +215,16 @@ export function BuildingForm({
             <div className="sub-row" style={{ height: 38 }}>
               <div className="sub-cell cell-col" style={{ width: '100%' }}>
                 <div className="field-line">
-                  {l('b_lbl_tct', 'TCT No. :')}
-                  {f('b_lr_tct', { style: { flex: 1.1 } })}
-                  {l('b_lbl_survey', 'Survey No.:')}
-                  {f('b_lr_survey', { style: { flex: 0.9 } })}
+                  {l('b_lbl_tct', 'TCT No. :', 'lbl', 'span', { minWidth: 46 })}
+                  {f('b_lr_tct', { style: { flex: 1.35 } })}
+                  {l('b_lbl_survey', 'Survey No.:', 'lbl', 'span', { minWidth: 54 })}
+                  {f('b_lr_survey', { style: { flex: 0.75 } })}
                 </div>
                 <div className="field-line">
-                  {l('b_lbl_lot', 'Lot No. :')}
-                  {f('b_lr_lot', { style: { flex: 1.1 } })}
-                  {l('b_lbl_blk', 'Blk. No.:')}
-                  {f('b_lr_blk', { style: { flex: 0.9 } })}
+                  {l('b_lbl_lot', 'Lot No. :', 'lbl', 'span', { minWidth: 46 })}
+                  {f('b_lr_lot', { style: { flex: 1.35 } })}
+                  {l('b_lbl_blk', 'Blk. No.:', 'lbl', 'span', { minWidth: 54 })}
+                  {f('b_lr_blk', { style: { flex: 0.75 } })}
                 </div>
               </div>
             </div>
@@ -319,7 +319,7 @@ export function BuildingForm({
             <div className="sub-row">
               <div className="sub-cell" style={{ width: '50%' }}>
                 {l('b_gd_storeys', 'No. of Storeys :', 'lbl lbl-sm')}
-                {f('b_storeys', { className: 'f-right' })}
+                {f('b_storeys', { className: 'f-center' })}
               </div>
               <div className="sub-cell" style={{ width: '50%' }}>
                 {l('b_gd_flr3', 'Area of 3rd Flr. :', 'lbl lbl-sm')}
@@ -329,7 +329,7 @@ export function BuildingForm({
             <div className="sub-row">
               <div className="sub-cell" style={{ width: '50%' }}>
                 {l('b_gd_flr1', 'Area of 1st Flr. :', 'lbl lbl-sm')}
-                {f('b_area_1st', { className: 'f-right', calcTrigger: 'b_floor' })}
+                {f('b_area_1st', { className: 'f-center', calcTrigger: 'b_floor' })}
               </div>
               <div className="sub-cell" style={{ width: '50%' }}>
                 {l('b_gd_flr4', 'Area of 4th Flr. :', 'lbl lbl-sm')}
@@ -339,7 +339,7 @@ export function BuildingForm({
             <div className="sub-row">
               <div className="sub-cell" style={{ width: '50%' }}>
                 {l('b_gd_flr2', 'Area of 2nd Flr. :', 'lbl lbl-sm')}
-                {f('b_area_2nd', { className: 'f-right', calcTrigger: 'b_floor' })}
+                {f('b_area_2nd', { className: 'f-center', calcTrigger: 'b_floor' })}
               </div>
               <div className="sub-cell" style={{ width: '50%' }}>
                 {l('b_gd_totflr', 'Total Floor Area :', 'lbl lbl-sm')}
@@ -355,18 +355,18 @@ export function BuildingForm({
             {STRUCTURAL_ROWS.map(([lId1, lTxt1, fKey1, lId2, lTxt2, fKey2]) => (
               <div className="sub-row" key={fKey1}>
                 <div className="sub-cell" style={{ width: '50%' }}>
-                  {l(lId1, lTxt1, 'lbl lbl-sm')}
+                  {l(lId1, lTxt1, 'lbl lbl-sc')}
                   {f(fKey1)}
                 </div>
                 <div className="sub-cell" style={{ width: '50%' }}>
-                  {l(lId2, lTxt2, 'lbl lbl-sm')}
+                  {l(lId2, lTxt2, 'lbl lbl-sc')}
                   {f(fKey2)}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Right: Building Floor Plan (locked 236px) + Unit Cost & Depreciation (locked 162px) */}
+          {/* Right: Building Floor Plan (locked 228px) + Unit Cost & Depreciation (locked 158px) */}
           <div className="split-right" style={{ width: '56%' }}>
             <SketchPad
               sketchId="b_floorplan"
@@ -378,7 +378,7 @@ export function BuildingForm({
               sketch={doc.sketches.b_floorplan}
               onChangeSketch={onChangeSketch}
               borderBottom
-              height={236}
+              height={228}
               footerNote={{
                 labelId: 'b_lbl_attach',
                 defaultText: 'Attached additional sheets and photograph if necessary',
@@ -386,8 +386,8 @@ export function BuildingForm({
               }}
             />
 
-            <div style={{ display: 'flex', flexDirection: 'column', height: 162 }}>
-              <div className="sub-row" style={{ height: 126 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', height: 158 }}>
+              <div className="sub-row" style={{ height: 122 }}>
                 <div
                   className="sub-cell cell-col"
                   style={{ width: '51%', justifyContent: 'space-between', padding: '3px 5px' }}
@@ -444,7 +444,7 @@ export function BuildingForm({
                 </div>
               </div>
 
-              <div className="sub-row">
+              <div className="sub-row" style={{ height: 18 }}>
                 <div className="sub-cell" style={{ width: '51%' }}>
                   {l('b_lbl_deprate', 'Depreciation Rate:', 'lbl lbl-sm')}
                   {f('b_dep_rate', { className: 'f-right' })}
@@ -455,7 +455,7 @@ export function BuildingForm({
                 </div>
               </div>
 
-              <div className="sub-row">
+              <div className="sub-row" style={{ height: 18 }}>
                 <div className="sub-cell" style={{ width: '51%' }}>
                   {l('b_lbl_depcost', 'Depreciation Cost : P', 'lbl lbl-sm')}
                   {f('b_dep_cost', { className: 'f-right' })}
@@ -470,7 +470,11 @@ export function BuildingForm({
         </div>
 
         {/* PROPERTY ASSESSMENT */}
-        {l('b_sec_assess', 'PROPERTY ASSESSMENT', 'section-bar', 'div', { paddingLeft: 12 })}
+        {l('b_sec_assess', 'PROPERTY ASSESSMENT', 'section-bar', 'div', {
+          paddingLeft: 12,
+          height: 19,
+          lineHeight: '19px'
+        })}
         <div style={{ borderBottom: 'var(--form-border)' }}>
           <table className="faas-table">
             <colgroup>
@@ -544,9 +548,9 @@ export function BuildingForm({
             {doc.checkboxes.b_taxable ? '✓' : ''}
           </div>
           {l('b_lbl_exempt', 'EXEMPT', 'tax-label', 'div', {
-            width: '19%',
+            width: '18%',
             justifyContent: 'flex-end',
-            paddingRight: 12
+            paddingRight: 10
           })}
           <div
             className="tax-check"
@@ -565,7 +569,7 @@ export function BuildingForm({
           </div>
           <div className="tax-effectivity">
             {l('b_lbl_eff', 'EFFECTIVITY of Assessment / Reassessment :', 'lbl', 'span', {
-              marginLeft: '16%'
+              marginLeft: '17%'
             })}
             {f('b_effectivity', { className: 'f-bold' })}
           </div>
@@ -602,7 +606,7 @@ export function BuildingForm({
             </div>
           </div>
 
-          <div className="sig-center-row" style={{ marginTop: 16 }}>
+          <div className="sig-center-row" style={{ marginTop: 10 }}>
             <div className="sig-center-pair">
               <div className="sig-slot sig-slot-name">
                 {f('b_sig_city_name', { className: 'sig-name-input' })}
@@ -617,7 +621,7 @@ export function BuildingForm({
 
           <div className="memoranda-row">
             {l('b_lbl_memo', 'MEMORANDA :', 'memoranda-label')}
-            {f('b_memoranda', { multiline: true, rows: 2 })}
+            {f('b_memoranda', { multiline: true, rows: 1 })}
           </div>
         </div>
 
@@ -651,10 +655,10 @@ export function BuildingForm({
             {f('b_sup_ar_page')}
           </div>
           <div className="cell" style={{ width: '49%' }}>
-            {l('b_sup_rec', 'RECORDED BY:')}
-            {f('b_sup_recorded_by', { style: { flex: 1.3 } })}
-            {l('b_sup_dt', 'Date :')}
-            {f('b_sup_date', { style: { flex: 0.7 } })}
+            {l('b_sup_rec', 'RECORDED BY:', 'lbl', 'span', { minWidth: 74 })}
+            {f('b_sup_recorded_by', { style: { flex: 1.1 } })}
+            {l('b_sup_dt', 'Date :', 'lbl', 'span', { minWidth: 32 })}
+            {f('b_sup_date', { style: { flex: 0.75 } })}
           </div>
         </div>
       </div>
