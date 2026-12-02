@@ -282,6 +282,45 @@ html, body {
   text-align: center;
 }
 
+/* Print Alignment & Test Calibration Bar */
+.calibration-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 6px 16px;
+  background: #eff6ff;
+  border-top: 1px solid #bfdbfe;
+  font-size: 12px;
+}
+
+.cal-title {
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.cal-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.cal-control input {
+  width: 58px;
+  padding: 3px 5px;
+  border: 1px solid #93c5fd;
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--text-ui);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
 /* ==========================================================================
    Editor Body + Collapsible Records Sidebar
    ========================================================================== */
@@ -1353,6 +1392,19 @@ html, body {
   z-index: 200;
 }
 
+/* Live screen preview of red test rectangles when Test Boxes mode is selected */
+.print-test-boxes .f-input:not([data-preprinted="1"]),
+.print-test-boxes .f-textarea,
+.print-test-boxes .sketch-preview-wrap {
+  outline: 1.5px solid #dc2626;
+  outline-offset: -1px;
+  border-radius: 0;
+}
+
+.print-test-boxes .tax-check {
+  box-shadow: inset 0 0 0 1.5px #dc2626;
+}
+
 /* ==========================================================================
    Print Styles — Crisp Vector Real Text, Zero UI Chrome
    ========================================================================== */
@@ -1360,13 +1412,15 @@ html, body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 7mm;
+    margin: 0;
   }
 
   html, body {
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
   }
 
   .no-print {
@@ -1388,11 +1442,13 @@ html, body {
   }
 
   .faas-sheet {
-    width: 100% !important;
-    min-height: 0 !important;
-    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    padding: var(--sheet-padding) !important;
     box-shadow: none !important;
     margin: 0 !important;
+    transform: translate(var(--print-ox, 0mm), var(--print-oy, 0mm)) scale(var(--print-sx, 1), var(--print-sy, 1)) !important;
+    transform-origin: top left !important;
   }
 
   .f-input,
@@ -1423,5 +1479,49 @@ html, body {
 
   .sketch-textbox-input::placeholder {
     color: transparent !important;
+  }
+
+  /* ========================================================================
+     DATA-ONLY PRINT MODE (For Pre-Printed Physical A4 FAAS Paper)
+     Hides all borders, static labels, currency/percent symbols, signature
+     lines, and pre-printed City/Province while preserving exact coordinates.
+     ======================================================================== */
+  .print-data-only .form-frame,
+  .print-data-only .form-frame * {
+    border-color: transparent !important;
+  }
+
+  .print-data-only [data-editable-label],
+  .print-data-only .currency-sym,
+  .print-data-only .pct-sym,
+  .print-data-only .sig-caption,
+  .print-data-only .sketch-footer-note,
+  .print-data-only [data-preprinted="1"] {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* ========================================================================
+     TEST BOXES PRINT MODE (Red Alignment Rectangles Only)
+     Prints crisp red rectangles around every editable field, checkbox, and
+     sketch box so you can verify alignment on pre-printed A4 paper.
+     ======================================================================== */
+  .print-test-boxes {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-test-boxes .f-input:not([data-preprinted="1"]),
+  .print-test-boxes .f-textarea,
+  .print-test-boxes .sketch-preview-wrap {
+    border: 1.5px solid #dc2626 !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+  }
+
+  .print-test-boxes .tax-check {
+    border: 1.5px solid #dc2626 !important;
+    box-shadow: none !important;
   }
 }

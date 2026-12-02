@@ -1,5 +1,13 @@
 export type FormType = 'building' | 'land';
 export type TextAlign = 'left' | 'center' | 'right';
+export type PrintMode = 'data-only' | 'test-boxes' | 'full-form';
+
+export interface PrintCalibration {
+  offsetX: number; // mm
+  offsetY: number; // mm
+  scaleX: number;  // percent (100 = 1.0)
+  scaleY: number;  // percent (100 = 1.0)
+}
 
 export interface FieldStyle {
   bold?: boolean;
@@ -54,4 +62,10 @@ export interface EditorSettings {
   editLabels: boolean;
   zoom: number;
   showSidebar: boolean;
+  printMode: PrintMode;
+  showCalibration: boolean;
+  calibration: {
+    building: PrintCalibration;
+    land: PrintCalibration;
+  };
 }

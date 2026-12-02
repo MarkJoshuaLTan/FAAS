@@ -4,10 +4,12 @@ import type {
   FaasDocument,
   FieldStyle,
   FormType,
+  PrintCalibration,
   SketchData
 } from '../types/faas';
 import { applyAutoCalculations, type CalcTrigger } from '../utils/calculations';
 import { createNewDocument, DEFAULT_BUILDING_FIELDS, DEFAULT_LAND_FIELDS } from '../utils/defaults';
+import { BUILDING_TEST_FIELDS, LAND_TEST_FIELDS } from '../utils/testData';
 
 const STORAGE_KEY = 'faas_ts_editor_v1';
 
@@ -17,11 +19,24 @@ interface PersistedData {
   settings: EditorSettings;
 }
 
+export const DEFAULT_CALIBRATION: PrintCalibration = {
+  offsetX: 0,
+  offsetY: 0,
+  scaleX: 100,
+  scaleY: 100
+};
+
 const DEFAULT_SETTINGS: EditorSettings = {
   autoCalc: true,
   editLabels: false,
   zoom: 1,
-  showSidebar: false
+  showSidebar: false,
+  printMode: 'data-only',
+  showCalibration: true,
+  calibration: {
+    building: { ...DEFAULT_CALIBRATION },
+    land: { ...DEFAULT_CALIBRATION }
+  }
 };
 
 function loadInitialData(): PersistedData {
@@ -30,10 +45,18 @@ function loadInitialData(): PersistedData {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedData>;
       if (Array.isArray(parsed.documents) && parsed.documents.length > 0) {
+        const savedSettings = parsed.settings || ({} as Partial<EditorSettings>);
         return {
           documents: parsed.documents,
           activeDocId: parsed.activeDocId || parsed.documents[0].id,
-          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }
+          settings: {
+            ...DEFAULT_SETTINGS,
+            ...savedSettings,
+            calibration: {
+              building: { ...DEFAULT_CALIBRATION, ...(savedSettings.calibration?.building || {}) },
+              land: { ...DEFAULT_CALIBRATION, ...(savedSettings.calibration?.land || {}) }
+            }
+          }
         };
       }
     }
@@ -392,6 +415,58 @@ export function useFaasEditor() {
     setSettings((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  const updateCalibration = useCallback(
+    (patch: Partial<PrintCalibration>) => {
+      const formType = activeDoc.formType;
+      setSettings((prev) => ({
+        ...prev,
+        calibration: {
+          ...prev.calibration,
+          [formType]: { ...prev.calibration[formType], ...patch }
+        }
+      }));
+    },
+    [activeDoc.formType]
+  );
+
+  const resetCalibration = useCallback(() => {
+    const formType = activeDoc.formType;
+    setSettings((prev) => ({
+      ...prev,
+      calibration: {
+        ...prev.calibration,
+        [formType]: { ...DEFAULT_CALIBRATION }
+      }
+    }));
+    showToast('Reset print calibration to 0mm / 100%');
+  }, [activeDoc.formType, showToast]);
+
+  const fillTestData = useCallback(() => {
+    const isBldg = activeDoc.formType === 'building';
+    const sampleFields = isBldg ? BUILDING_TEST_FIELDS : LAND_TEST_FIELDS;
+    const sketchId = isBldg ? 'b_floorplan' : 'l_sketch';
+    const checkKey = isBldg ? 'b_taxable' : 'l_taxable';
+
+    mutateActiveDoc((doc) => ({
+      ...doc,
+      fields: { ...sampleFields },
+      checkboxes: { [checkKey]: true },
+      sketches: {
+        ...doc.sketches,
+        [sketchId]: {
+          ...(doc.sketches[sketchId] || {}),
+          shapes: [
+            { id: 'test_rect_1', kind: 'rect', x1: 220, y1: 110, x2: 740, y2: 430, strokeWidth: 3 }
+          ],
+          textBoxes: [
+            { id: 'test_tb_1', x: 38, y: 45, text: isBldg ? 'FLOOR PLAN TEST (10m x 12m)' : 'LOT SKETCH TEST (240 SQM)' }
+          ]
+        }
+      }
+    }));
+    showToast('Filled alignment test data (click Undo or Reset to clear)');
+  }, [activeDoc.formType, mutateActiveDoc, showToast]);
+
   return {
     documents,
     activeDoc,
@@ -419,6 +494,9 @@ export function useFaasEditor() {
     resetActiveDocument,
     exportJson,
     importJson,
-    updateSettings
+    updateSettings,
+    updateCalibration,
+    resetCalibration,
+    fillTestData
   };
 }

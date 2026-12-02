@@ -34,6 +34,7 @@ export function LandForm({
       rows?: number;
       style?: React.CSSProperties;
       placeholder?: string;
+      preprinted?: boolean;
     }
   ) => (
     <EditableField
@@ -175,13 +176,21 @@ export function LandForm({
             <div className="sub-row" style={{ height: 22 }}>
               <div className="sub-cell" style={{ width: '100%' }}>
                 {l('l_lbl_city', 'CITY / MUN.:')}
-                {f('l_loc_city', { className: 'f-bold', style: { paddingLeft: 14 } })}
+                {f('l_loc_city', {
+                  className: 'f-bold',
+                  style: { paddingLeft: 14 },
+                  preprinted: (doc.fields.l_loc_city || '').trim().toUpperCase() === 'PARAÑAQUE CITY'
+                })}
               </div>
             </div>
             <div className="sub-row" style={{ height: 22 }}>
               <div className="sub-cell" style={{ width: '100%' }}>
                 {l('l_lbl_prov', 'PROVINCE:')}
-                {f('l_loc_province', { className: 'f-bold', style: { paddingLeft: 24 } })}
+                {f('l_loc_province', {
+                  className: 'f-bold',
+                  style: { paddingLeft: 24 },
+                  preprinted: (doc.fields.l_loc_province || '').trim().toUpperCase() === 'METRO MANILA'
+                })}
               </div>
             </div>
 

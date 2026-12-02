@@ -46,6 +46,7 @@ export function BuildingForm({
       rows?: number;
       style?: React.CSSProperties;
       placeholder?: string;
+      preprinted?: boolean;
     }
   ) => (
     <EditableField
@@ -185,7 +186,10 @@ export function BuildingForm({
                 {l('b_lbl_city', 'CITY / MUN.')}
               </div>
               <div className="sub-cell" style={{ width: '69%' }}>
-                {f('b_loc_city', { className: 'f-bold f-center' })}
+                {f('b_loc_city', {
+                  className: 'f-bold f-center',
+                  preprinted: (doc.fields.b_loc_city || '').trim().toUpperCase() === 'PARAÑAQUE CITY'
+                })}
               </div>
             </div>
             <div className="sub-row" style={{ height: 20 }}>
@@ -193,7 +197,10 @@ export function BuildingForm({
                 {l('b_lbl_prov', 'PROVINCE')}
               </div>
               <div className="sub-cell" style={{ width: '69%' }}>
-                {f('b_loc_province', { className: 'f-bold f-center' })}
+                {f('b_loc_province', {
+                  className: 'f-bold f-center',
+                  preprinted: (doc.fields.b_loc_province || '').trim().toUpperCase() === 'METRO MANILA'
+                })}
               </div>
             </div>
           </div>

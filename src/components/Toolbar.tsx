@@ -8,6 +8,7 @@ import {
   CaseUpper,
   Download,
   FileEdit,
+  FlaskConical,
   FolderOpen,
   Italic,
   Minus,
@@ -16,15 +17,17 @@ import {
   Printer,
   Redo2,
   RotateCcw,
+  SlidersHorizontal,
   Undo2,
   Upload
 } from 'lucide-react';
-import type { EditorSettings, FieldStyle, FormType } from '../types/faas';
+import type { EditorSettings, FieldStyle, FormType, PrintCalibration, PrintMode } from '../types/faas';
 
 interface ToolbarProps {
   formType: FormType;
   docTitle: string;
   settings: EditorSettings;
+  calibration: PrintCalibration;
   activeField: string | null;
   activeFieldStyle: FieldStyle;
   canUndo: boolean;
@@ -36,6 +39,9 @@ interface ToolbarProps {
   onRedo: () => void;
   onUpdateFieldStyle: (patch: Partial<FieldStyle>) => void;
   onUpdateSettings: (patch: Partial<EditorSettings>) => void;
+  onUpdateCalibration: (patch: Partial<PrintCalibration>) => void;
+  onResetCalibration: () => void;
+  onFillTestData: () => void;
   onExportJson: () => void;
   onImportJson: (file: File) => void;
   onReset: () => void;
@@ -46,6 +52,7 @@ export function Toolbar({
   formType,
   docTitle,
   settings,
+  calibration,
   activeField,
   activeFieldStyle,
   canUndo,
@@ -57,6 +64,9 @@ export function Toolbar({
   onRedo,
   onUpdateFieldStyle,
   onUpdateSettings,
+  onUpdateCalibration,
+  onResetCalibration,
+  onFillTestData,
   onExportJson,
   onImportJson,
   onReset,
@@ -146,8 +156,22 @@ export function Toolbar({
             <RotateCcw size={14} /> Reset
           </button>
 
+          <button
+            type="button"
+            className={`btn ${settings.showCalibration ? 'active-toggle' : ''}`}
+            onClick={() => onUpdateSettings({ showCalibration: !settings.showCalibration })}
+            title="Show/hide Pre-Printed Paper Test & Alignment Calibration bar"
+          >
+            <SlidersHorizontal size={14} /> Align / Test
+          </button>
+
           <button type="button" className="btn btn-primary" onClick={onPrint} title="Print or Save as PDF">
-            <Printer size={14} /> Print / PDF
+            <Printer size={14} />{' '}
+            {settings.printMode === 'data-only'
+              ? 'Print Data Only'
+              : settings.printMode === 'test-boxes'
+                ? 'Print Test Boxes'
+                : 'Print Full Form'}
           </button>
 
           <span className="save-status" title="Auto-saved in browser storage">
@@ -315,6 +339,98 @@ export function Toolbar({
           </select>
         </div>
       </div>
+
+      {settings.showCalibration && (
+        <div className="calibration-bar">
+          <div className="toolbar-group">
+            <span className="cal-title">Print Mode:</span>
+            <select
+              className="select-control"
+              value={settings.printMode}
+              onChange={(e) => onUpdateSettings({ printMode: e.target.value as PrintMode })}
+              title="Choose what prints: Data Only, Red Test Rectangles for alignment, or Full Form"
+            >
+              <option value="data-only">Data Only (Pre-Printed Paper)</option>
+              <option value="test-boxes">Test Boxes (Red Rectangles)</option>
+              <option value="full-form">Full Form (Blank Paper)</option>
+            </select>
+
+            <div className="toolbar-divider" />
+
+            <label className="cal-control" title="Move printed text Left (-) or Right (+) in mm">
+              <span>X (mm)</span>
+              <input
+                type="number"
+                step="0.5"
+                value={calibration.offsetX}
+                onChange={(e) => onUpdateCalibration({ offsetX: Number(e.target.value) || 0 })}
+              />
+            </label>
+
+            <label className="cal-control" title="Move printed text Up (-) or Down (+) in mm">
+              <span>Y (mm)</span>
+              <input
+                type="number"
+                step="0.5"
+                value={calibration.offsetY}
+                onChange={(e) => onUpdateCalibration({ offsetY: Number(e.target.value) || 0 })}
+              />
+            </label>
+
+            <label className="cal-control" title="Horizontal stretch/shrink (%)">
+              <span>Scale X%</span>
+              <input
+                type="number"
+                step="0.5"
+                min="80"
+                max="120"
+                value={calibration.scaleX}
+                onChange={(e) => onUpdateCalibration({ scaleX: Number(e.target.value) || 100 })}
+              />
+            </label>
+
+            <label className="cal-control" title="Vertical stretch/shrink (%)">
+              <span>Scale Y%</span>
+              <input
+                type="number"
+                step="0.5"
+                min="80"
+                max="120"
+                value={calibration.scaleY}
+                onChange={(e) => onUpdateCalibration({ scaleY: Number(e.target.value) || 100 })}
+              />
+            </label>
+
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={onResetCalibration}
+              title="Reset X/Y offsets and scale to 0mm / 100%"
+            >
+              Reset Align
+            </button>
+          </div>
+
+          <div className="toolbar-group">
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={onFillTestData}
+              title="Fill all fields with sample text to test printer alignment on your pre-printed A4 paper"
+            >
+              <FlaskConical size={13} /> Fill Test Data
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-primary"
+              onClick={onPrint}
+              title="Print / Save PDF using current mode & alignment"
+            >
+              <Printer size={13} /> Test Print
+            </button>
+          </div>
+        </div>
+      )}
 
       {settings.editLabels && (
         <div className="mode-banner">

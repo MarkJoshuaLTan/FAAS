@@ -15,6 +15,7 @@ interface EditableFieldProps {
   className?: string;
   style?: CSSProperties;
   placeholder?: string;
+  preprinted?: boolean;
 }
 
 export function EditableField({
@@ -29,7 +30,8 @@ export function EditableField({
   rows = 2,
   className = '',
   style,
-  placeholder
+  placeholder,
+  preprinted = false
 }: EditableFieldProps) {
   const inlineStyle: CSSProperties = {
     ...style,
@@ -63,6 +65,7 @@ export function EditableField({
     <input
       type="text"
       className={`f-input ${className} ${activeCls}`.trim()}
+      data-preprinted={preprinted ? '1' : undefined}
       value={value}
       placeholder={placeholder}
       style={inlineStyle}

@@ -31,7 +31,10 @@ export function App() {
     resetActiveDocument,
     exportJson,
     importJson,
-    updateSettings
+    updateSettings,
+    updateCalibration,
+    resetCalibration,
+    fillTestData
   } = useFaasEditor();
 
   const handlePrint = () => {
@@ -44,16 +47,32 @@ export function App() {
   };
 
   const activeFieldStyle = activeField ? activeDoc.fieldStyles[activeField] || {} : {};
+  const activeCal = settings.calibration[activeDoc.formType];
 
   return (
     <div
-      className={`app-shell ${settings.editLabels ? 'edit-labels-mode' : ''}`}
-      style={{ '--zoom': settings.zoom } as React.CSSProperties}
+      className={`app-shell ${settings.editLabels ? 'edit-labels-mode' : ''} ${
+        settings.printMode === 'data-only'
+          ? 'print-data-only'
+          : settings.printMode === 'test-boxes'
+            ? 'print-data-only print-test-boxes'
+            : ''
+      }`}
+      style={
+        {
+          '--zoom': settings.zoom,
+          '--print-ox': `${activeCal.offsetX}mm`,
+          '--print-oy': `${activeCal.offsetY}mm`,
+          '--print-sx': activeCal.scaleX / 100,
+          '--print-sy': activeCal.scaleY / 100
+        } as React.CSSProperties
+      }
     >
       <Toolbar
         formType={activeDoc.formType}
         docTitle={activeDoc.title}
         settings={settings}
+        calibration={activeCal}
         activeField={activeField}
         activeFieldStyle={activeFieldStyle}
         canUndo={canUndo}
@@ -67,6 +86,9 @@ export function App() {
           if (activeField) updateFieldStyle(activeField, patch);
         }}
         onUpdateSettings={updateSettings}
+        onUpdateCalibration={updateCalibration}
+        onResetCalibration={resetCalibration}
+        onFillTestData={fillTestData}
         onExportJson={exportJson}
         onImportJson={importJson}
         onReset={resetActiveDocument}
