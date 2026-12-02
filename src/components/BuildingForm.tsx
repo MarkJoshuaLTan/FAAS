@@ -21,8 +21,18 @@ interface FormProps {
 // font changes, or a sketch from shifting any other field on preprinted paper.
 const WIDTH = 1000;
 const HEIGHT = 1362;
+// The second physical print confirms that the structural rows have a slightly
+// larger pitch than the scanned reference. Add 10 reference units (1.90mm)
+// gradually across those rows, then carry that correction through the lower
+// sections. Taper only the final record row so the measured frame stays fixed.
+const alignedY = (y: number): number => {
+  if (y <= 655.5) return y;
+  if (y < 862) return y + (y - 655.5) / (862 - 655.5) * 10;
+  if (y <= 1335.5) return y + 10;
+  return y + (HEIGHT - y) / (HEIGHT - 1335.5) * 10;
+};
 const area = (x: number, y: number, w: number, h: number): CSSProperties => ({
-  left: `${x / WIDTH * 100}%`, top: `${y / HEIGHT * 100}%`,
+  left: `${x / WIDTH * 100}%`, top: `${alignedY(y) / HEIGHT * 100}%`,
   width: `${w / WIDTH * 100}%`, height: `${h / HEIGHT * 100}%`
 });
 type GridLine = [number, number, number, number];
@@ -35,7 +45,7 @@ const grid: GridLine[] = [
   [511, 35.5, 511, 72.5], [750, 72.5, 750, 180], [438, 206, 438, 862],
   [132, 254, 132, 326], [220, 560, 220, 631.5], [220, 655.5, 220, 862], [722, 656.5, 722, 862],
   ...[241, 511, 729].map((x): GridLine => [x, 888.5, x, 998]),
-  ...[105, 140, 335, 367].map((x): GridLine => [x, 998, x, 1025]),
+  ...[99, 134, 329, 361].map((x): GridLine => [x, 998, x, 1025]),
   [511, 1260.5, 511, HEIGHT],
   [51, 1092, 319, 1092], [346, 1092, 487, 1092], [536, 1092, 806, 1092], [832, 1092, 979, 1092],
   [257, 1174, 519, 1174], [564, 1174, 718, 1174]
@@ -73,7 +83,7 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
   const right = { className: 'f-right' };
   const small = { style: { fontSize: 9 } };
   const check = (key: string, name: string, x: number) => (
-    <div className="building-check tax-check" style={area(x, 999, 33, 25)} role="checkbox"
+    <div className="building-check tax-check" style={area(x, 999, 30, 25)} role="checkbox"
       aria-label={name} aria-checked={Boolean(doc.checkboxes[key])} tabIndex={0}
       onClick={() => onToggleCheckbox(key)} onKeyDown={(e) => {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onToggleCheckbox(key); }
@@ -85,7 +95,7 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
       <div className="form-frame form-frame-building">
         <svg className="building-grid" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
           <rect x="1" y="1" width={WIDTH - 2} height={HEIGHT - 2} className="building-outer-grid" />
-          {grid.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />)}
+          {grid.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={alignedY(y1)} x2={x2} y2={alignedY(y2)} />)}
         </svg>
         {l('b_title', 'REAL PROPERTY FIELD APPRAISAL & ASSESSMENT SHEET - BUILDING', 8, 2, 984, 32, 'building-title')}
         {row('b_lbl_td', 'TD / ARP No.', 'b_td_arp_no', 9, 43, 123, 505, 23, { className: 'f-bold' })}
@@ -188,9 +198,9 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
           {f(`b_pa_av_${i + 1}`, `Assessed value row ${i + 1}`, i ? 735 : 759, y, i ? 259 : 235, 22, right)}
         </Fragment>)}
         {l('b_lbl_taxable', 'TAXABLE', 9, 1000, 93, 22)}
-        {check('b_taxable', 'Taxable', 106)}
+        {check('b_taxable', 'Taxable', 100)}
         {l('b_lbl_exempt', 'EXEMPT', 248, 1000, 84, 22)}
-        {check('b_exempt', 'Exempt', 336)}
+        {check('b_exempt', 'Exempt', 330)}
         {row('b_lbl_eff', 'EFFECTIVITY of Assessment / Reassessment :', 'b_effectivity', 487, 1000, 822, 993, 22, { className: 'f-bold' }, 'building-small')}
 
         {l('b_sig_h1', 'APPRAISED / ASSESSED BY :', 13, 1030, 485, 24)}
@@ -214,9 +224,9 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
         {row('b_sup_pin', 'PIN:', 'b_sup_pin', 521, 1267, 565, 993, 22)}
         {row('b_sup_owner', 'PREVIOUS OWNER:', 'b_sup_prev_owner', 9, 1299, 191, 505, 22)}
         {row('b_sup_av', 'PREV. ASSESSED VALUE:', 'b_sup_prev_av', 521, 1299, 749, 993, 22, right)}
-        {row('b_sup_ar', 'AR PAGE NO.:', 'b_sup_ar_page', 9, 1333, 133, 505, 22)}
-        {row('b_sup_rec', 'RECORDED BY:', 'b_sup_recorded_by', 521, 1333, 658, 792, 22)}
-        {row('b_sup_dt', 'Date :', 'b_sup_date', 800, 1333, 856, 993, 22, { style: { fontSize: 9.5 } })}
+        {row('b_sup_ar', 'AR PAGE NO.:', 'b_sup_ar_page', 9, 1333, 133, 505, 18)}
+        {row('b_sup_rec', 'RECORDED BY:', 'b_sup_recorded_by', 521, 1333, 658, 792, 18)}
+        {row('b_sup_dt', 'Date :', 'b_sup_date', 800, 1333, 856, 993, 18, { style: { fontSize: 9.5 } })}
       </div>
     </section>
   );
