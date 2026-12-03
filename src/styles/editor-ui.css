@@ -30,6 +30,7 @@
 
     /* Subtle structural hairlines */
     --ui-border: rgba(255, 255, 255, 0.06);
+    --ui-overlay-border: rgba(255, 255, 255, 0.12);
     --ui-border-strong: rgba(183, 255, 114, 0.24);
     --ui-input-border: rgba(255, 255, 255, 0.12);
 
@@ -59,7 +60,8 @@
     --neu-in: inset 3px 3px 7px rgba(6, 6, 6, 0.84), inset -2px -2px 6px rgba(56, 56, 56, 0.32);
     --neu-in-sm: inset 2px 2px 5px rgba(6, 6, 6, 0.78), inset -2px -2px 5px rgba(56, 56, 56, 0.28);
     --neu-primary-shadow: 3px 3px 9px rgba(8, 8, 8, 0.65), -2px -2px 6px rgba(183, 255, 114, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    --neu-popover-shadow: 10px 14px 32px rgba(5, 5, 5, 0.78), -4px -4px 14px rgba(56, 56, 56, 0.25);
+    --neu-popover-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.65), 0 4px 14px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --ui-modal-shadow: 0 28px 68px -12px rgba(0, 0, 0, 0.78), 0 10px 26px -6px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     --neu-sheet-shadow: 10px 14px 34px rgba(5, 5, 5, 0.72), -6px -6px 18px rgba(52, 52, 52, 0.28);
 
     /* Legacy variable bridges */
@@ -94,6 +96,7 @@
 
     /* Subtle structural hairlines */
     --ui-border: rgba(0, 0, 0, 0.06);
+    --ui-overlay-border: rgba(15, 23, 42, 0.12);
     --ui-border-strong: rgba(42, 97, 8, 0.26);
     --ui-input-border: rgba(0, 0, 0, 0.13);
 
@@ -123,7 +126,8 @@
     --neu-in: inset 3px 3px 6px rgba(182, 182, 182, 0.48), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
     --neu-in-sm: inset 2px 2px 5px rgba(182, 182, 182, 0.44), inset -2px -2px 5px rgba(255, 255, 255, 0.94);
     --neu-primary-shadow: 3px 3px 8px rgba(170, 170, 170, 0.52), -2px -2px 6px rgba(255, 255, 255, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.70);
-    --neu-popover-shadow: 10px 14px 30px rgba(160, 160, 160, 0.36), -6px -6px 16px rgba(255, 255, 255, 0.92);
+    --neu-popover-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    --ui-modal-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.38), 0 8px 22px -6px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.90);
     --neu-sheet-shadow: 10px 14px 32px rgba(160, 160, 160, 0.34), -6px -6px 16px rgba(255, 255, 255, 0.92);
 
     scrollbar-color: #bdbdbd var(--ui-canvas);
@@ -568,7 +572,7 @@
     right: 0;
     width: 336px;
     background: var(--ui-surface-elevated);
-    border: 1px solid var(--ui-border);
+    border: 1px solid var(--ui-overlay-border);
     border-radius: 14px;
     box-shadow: var(--neu-popover-shadow);
     padding: 16px;
@@ -948,7 +952,7 @@
      Neumorphic Sketch Modal & Toast
      ======================================================================== */
   .sketch-modal-backdrop { background: rgba(12, 15, 11, 0.72); backdrop-filter: blur(5px); }
-  .sketch-modal { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 16px; box-shadow: var(--neu-popover-shadow); }
+  .sketch-modal { background: var(--ui-surface); border: 1px solid var(--ui-overlay-border); border-radius: 16px; box-shadow: var(--ui-modal-shadow); }
   .sketch-modal-header { background: var(--ui-surface); padding: 10px 14px; border-bottom: 1px solid var(--ui-border); }
   .sketch-modal-body { background: var(--ui-canvas); }
 
@@ -1034,7 +1038,7 @@
     padding: 5px;
     border-radius: 12px;
     background: var(--ui-surface-elevated);
-    border: 1px solid var(--ui-border);
+    border: 1px solid var(--ui-overlay-border);
     box-shadow: var(--neu-popover-shadow);
     display: flex;
     flex-direction: column;
@@ -1204,7 +1208,7 @@
     padding: 5px;
     list-style: none;
     background: var(--ui-surface-elevated);
-    border: 1px solid var(--ui-border);
+    border: 1px solid var(--ui-overlay-border);
     border-radius: 11px;
     box-shadow: var(--neu-popover-shadow);
     z-index: 400;
