@@ -45,7 +45,7 @@ const grid: GridLine[] = [
   [511, 35.5, 511, 72.5], [750, 72.5, 750, 180], [438, 206, 438, 862],
   [132, 254, 132, 326], [220, 560, 220, 631.5], [220, 655.5, 220, 862], [722, 656.5, 722, 862],
   ...[241, 511, 729].map((x): GridLine => [x, 888.5, x, 998]),
-  ...[99, 134, 329, 361].map((x): GridLine => [x, 998, x, 1025]),
+  ...[87, 115, 317, 345].map((x): GridLine => [x, 998, x, 1025]),
   [511, 1260.5, 511, HEIGHT],
   [51, 1092, 319, 1092], [346, 1092, 487, 1092], [536, 1092, 806, 1092], [832, 1092, 979, 1092],
   [257, 1174, 519, 1174], [564, 1174, 718, 1174]
@@ -83,7 +83,7 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
   const right = { className: 'f-right' };
   const small = { style: { fontSize: 9 } };
   const check = (key: string, name: string, x: number) => (
-    <div className="building-check tax-check" style={area(x, 999, 30, 25)} role="checkbox"
+    <div className="building-check tax-check" style={area(x, 999, 26, 25)} role="checkbox"
       aria-label={name} aria-checked={Boolean(doc.checkboxes[key])} tabIndex={0}
       onClick={() => onToggleCheckbox(key)} onKeyDown={(e) => {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onToggleCheckbox(key); }
@@ -111,41 +111,42 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
 
         {l('b_sec_loc', 'BUILDING LOCATION', 35, 181, 395, 24, 'building-section')}
         {l('b_sec_landref', 'LAND REFERENCE', 468, 181, 520, 24, 'building-section')}
-        {row('b_lbl_street', 'No. / STREET', 'b_loc_street', 9, 208, 122, 432, 21, { style: { fontSize: 9.5 } })}
-        {f('b_loc_street_2', 'Street continuation', 8, 233, 424, 19, { style: { fontSize: 9.5 } })}
-        {row('b_lbl_brgy', 'BARANGAY', 'b_loc_barangay', 9, 255, 137, 432, 21, { className: 'f-bold f-center' })}
-        {row('b_lbl_city', 'CITY / MUN.', 'b_loc_city', 9, 279, 137, 432, 21, { className: 'f-bold f-center', preprinted: (doc.fields.b_loc_city || '').trim().toUpperCase() === 'PARAÑAQUE CITY' })}
-        {row('b_lbl_prov', 'PROVINCE', 'b_loc_province', 9, 303, 137, 432, 21, { className: 'f-bold f-center', preprinted: (doc.fields.b_loc_province || '').trim().toUpperCase() === 'METRO MANILA' })}
+        {row('b_lbl_street', 'No. / STREET', 'b_loc_street', 9, 208, 122, 420, 21, { style: { fontSize: 9.5 } })}
+        {f('b_loc_street_2', 'Street continuation', 8, 233, 412, 19, { style: { fontSize: 9.5 } })}
+        {row('b_lbl_brgy', 'BARANGAY', 'b_loc_barangay', 9, 255, 137, 420, 21, { className: 'f-bold f-center' })}
+        {row('b_lbl_city', 'CITY / MUN.', 'b_loc_city', 9, 279, 137, 420, 21, { className: 'f-bold f-center', preprinted: (doc.fields.b_loc_city || '').trim().toUpperCase() === 'PARAÑAQUE CITY' })}
+        {row('b_lbl_prov', 'PROVINCE', 'b_loc_province', 9, 303, 137, 420, 21, { className: 'f-bold f-center', preprinted: (doc.fields.b_loc_province || '').trim().toUpperCase() === 'METRO MANILA' })}
         {row('b_lbl_lr_owner', 'OWNER :', 'b_lr_owner', 446, 208, 532, 993)}
         {row('b_lbl_tct', 'TCT No. :', 'b_lr_tct', 446, 233, 527, 719, 21, { style: { fontSize: 9.5 } })}
         {row('b_lbl_survey', 'Survey No.:', 'b_lr_survey', 726, 233, 832, 993, 21, { style: { fontSize: 9.5 } })}
         {row('b_lbl_lot', 'Lot No. :', 'b_lr_lot', 446, 256, 527, 719, 20)}
         {row('b_lbl_blk', 'Blk. No.:', 'b_lr_blk', 748, 256, 832, 993, 20)}
         {row('b_lbl_lr_tdn', 'TDN / ARP No.', 'b_lr_tdn', 446, 279, 582, 993)}
-        {row('b_lbl_lr_area', 'Area :', 'b_lr_area', 446, 303, 520, 681, 21, right)}
+        {row('b_lbl_lr_area', 'Area :', 'b_lr_area', 446, 303, 520, 669, 21, right)}
         {l('b_lbl_sqm', 'Sq. m.', 686, 303, 80, 21)}
 
         {l('b_sec_desc', 'GENERAL DESCRIPTION', 20, 327, 414, 22, 'building-section')}
         {l('b_sec_appr', 'PROPERTY APPRAISAL', 449, 327, 544, 22, 'building-section')}
-        {row('b_gd_kind', 'Kind of Bldg. :', 'b_kind_bldg', 9, 351, 134, 432, 22)}
-        {row('b_gd_struct', 'Structural Type :', 'b_structural_type', 9, 376, 156, 432, 21, small)}
-        {row('b_gd_permit', 'Bldg. Permit No. :', 'b_permit_no', 9, 400, 150, 243, 22, { style: { fontSize: 8.5 } }, 'building-small')}
-        {row('b_gd_permit_dt', 'Date Issued:', 'b_permit_date', 246, 400, 336, 432, 22, small, 'building-small')}
-        {row('b_gd_cct', 'Condominium Certificate of Title (TCT):', 'b_cct_no', 9, 425, 270, 432, 20, {}, 'building-small')}
-        {row('b_gd_comp', 'Certificate of Completion issued on :', 'b_cert_completion', 9, 448, 264, 432, 20, {}, 'building-small')}
-        {row('b_gd_occ', 'Certificate of Occupancy issued on :', 'b_cert_occupancy', 9, 471, 264, 432, 19, {}, 'building-small')}
-        {row('b_gd_const', 'Date Constructed / Completed :', 'b_date_constructed', 9, 493, 244, 432, 20, {}, 'building-small')}
-        {row('b_gd_dtocc', 'Date Occupied :', 'b_date_occupied', 9, 516, 156, 432, 20)}
-        {row('b_gd_age', 'Building Age :', 'b_age', 9, 539, 143, 432, 19)}
+        {row('b_gd_kind', 'Kind of Bldg. :', 'b_kind_bldg', 9, 351, 134, 420, 22)}
+        {row('b_gd_struct', 'Structural Type :', 'b_structural_type', 9, 376, 156, 420, 21, small)}
+        {row('b_gd_permit', 'Bldg. Permit No. :', 'b_permit_no', 9, 400, 142, 227, 22, { style: { fontSize: 8.5 } }, 'building-small')}
+        {row('b_gd_permit_dt', 'Date Issued:', 'b_permit_date', 246, 400, 336, 420, 22, small, 'building-small')}
+        {row('b_gd_cct', 'Condominium Certificate of Title (TCT):', 'b_cct_no', 9, 425, 270, 420, 20, {}, 'building-small')}
+        {row('b_gd_comp', 'Certificate of Completion issued on :', 'b_cert_completion', 9, 448, 264, 420, 20, {}, 'building-small')}
+        {row('b_gd_occ', 'Certificate of Occupancy issued on :', 'b_cert_occupancy', 9, 471, 264, 420, 19, {}, 'building-small')}
+        {row('b_gd_const', 'Date Constructed / Completed :', 'b_date_constructed', 9, 493, 244, 420, 20, {}, 'building-small')}
+        {row('b_gd_dtocc', 'Date Occupied :', 'b_date_occupied', 9, 516, 156, 420, 20)}
+        {row('b_gd_age', 'Building Age :', 'b_age', 9, 539, 143, 420, 19)}
         {[
           ['b_gd_storeys', 'No. of Storeys :', 'b_storeys', 'b_gd_flr3', 'Area of 3rd Flr. :', 'b_area_3rd', 562],
           ['b_gd_flr1', 'Area of 1st Flr. :', 'b_area_1st', 'b_gd_flr4', 'Area of 4th Flr. :', 'b_area_4th', 586],
           ['b_gd_flr2', 'Area of 2nd Flr. :', 'b_area_2nd', 'b_gd_totflr', 'Total Floor Area :', 'b_total_floor_area', 610]
         ].map(([id1, text1, field1, id2, text2, field2, y], i) => <Fragment key={String(field1)}>
-          {row(String(id1), String(text1), String(field1), 9, Number(y), 141, 214, 20, { className: 'f-center', calcTrigger: i ? 'b_floor' : undefined }, 'building-small')}
-          {row(String(id2), String(text2), String(field2), 227, Number(y), 360, 432, 20, { ...right, calcTrigger: i === 2 ? 'b_appraisal' : 'b_floor' }, 'building-small')}
+          {row(String(id1), String(text1), String(field1), 9, Number(y), 141, 206, 20, { className: 'f-center', calcTrigger: i ? 'b_floor' : undefined }, 'building-small')}
+          {row(String(id2), String(text2), String(field2), 227, Number(y), 360, 420, 20, { ...right, calcTrigger: i === 2 ? 'b_appraisal' : 'b_floor' }, 'building-small')}
         </Fragment>)}
         {l('b_sec_struct', 'STRUCTURAL CHARACTERISTICS', 20, 633, 412, 21, 'building-section', { fontSize: 12 })}
+        {/* Keep value regions inset from the physical column dividers. */}
         {[
           ['b_sc_found', 'Foundations :', 'b_sc_foundations', 'b_sc_roof', 'Roof :', 'b_sc_roof'],
           ['b_sc_col', 'Columns :', 'b_sc_columns', 'b_sc_ext', 'Exterior Wall :', 'b_sc_ext_wall'],
@@ -158,9 +159,10 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
           ['b_sc_part', 'Partition :', 'b_sc_partition', 'b_sc_fix', 'Fixtures :', 'b_sc_fixtures']
         ].map(([id1, text1, field1, id2, text2, field2], i) => {
           const y = [657, 680, 703, 726, 749, 772, 794, 817, 839][i];
+          const rightFieldX = field2 === 'b_sc_roof' || field2 === 'b_sc_ext_wall' ? 315 : field2 === 'b_sc_flooring' ? 320 : 326;
           return <Fragment key={field1}>
-            {row(id1, text1, field1, 9, y, 112, 215, 20, { style: { fontSize: 8.2 } }, 'building-structural-label')}
-            {row(id2, text2, field2, 227, y, 326, 432, 20, { style: { fontSize: 8.2 } }, 'building-structural-label')}
+            {row(id1, text1, field1, 9, y, 104, 207, 20, { style: { fontSize: 8.2 } }, 'building-structural-label')}
+            {row(id2, text2, field2, 227, y, rightFieldX, 420, 20, { style: { fontSize: 8.2 } }, 'building-structural-label')}
           </Fragment>;
         })}
 
@@ -170,18 +172,18 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
             sketch={doc.sketches.b_floorplan} onChangeSketch={onChangeSketch}
             footerNote={{ labelId: 'b_lbl_attach', defaultText: 'Attached additional sheets and photograph if necessary', customText: doc.labels.b_lbl_attach }} />
         </div>
-        {row('b_lbl_ucc', "Unit Cons's Cost - P", 'b_unit_cons_cost', 447, 658, 572, 671, 21, { ...small, ...right, calcTrigger: 'b_appraisal' }, 'building-small')}
+        {row('b_lbl_ucc', "Unit Cons's Cost - P", 'b_unit_cons_cost', 447, 658, 572, 661, 21, { ...small, ...right, calcTrigger: 'b_appraisal' }, 'building-small')}
         {l('b_lbl_persqm', '/Sqm.', 674, 658, 44, 21, 'building-small')}
-        {f('b_cons_cost_notes', 'Construction cost notes', 447, 685, 269, 104, { multiline: true })}
-        {row('b_lbl_sub1', 'Sub Total : P', 'b_subtotal_base', 447, 793, 555, 716, 20, { className: 'f-bold f-right', calcTrigger: 'b_appraisal_sub' }, 'building-small')}
+        {f('b_cons_cost_notes', 'Construction cost notes', 447, 685, 251, 104, { multiline: true })}
+        {row('b_lbl_sub1', 'Sub Total : P', 'b_subtotal_base', 447, 793, 555, 698, 20, { className: 'f-bold f-right', calcTrigger: 'b_appraisal_sub' }, 'building-small')}
         {l('b_lbl_additems', 'Cost of Additional Items', 730, 658, 263, 21, 'building-small')}
-        {f('b_add_items_notes', 'Additional items notes', 730, 685, 263, 87, { multiline: true })}
-        {row('b_lbl_sub2', 'Sub Total : P', 'b_subtotal_add', 730, 775, 839, 993, 18, { ...right, calcTrigger: 'b_appraisal_sub' }, 'building-small')}
-        {row('b_lbl_totcons', "Total Cons'n Cost : P", 'b_total_cons_cost', 730, 795, 872, 993, 18, { ...small, className: 'f-bold f-right', calcTrigger: 'b_appraisal_dep' }, 'building-small')}
-        {row('b_lbl_deprate', 'Depreciation Rate:', 'b_dep_rate', 447, 816, 592, 716, 20, right, 'building-small')}
-        {row('b_lbl_totdep', 'Total % Depreciation:', 'b_total_dep_pct', 730, 816, 903, 993, 20, { ...right, calcTrigger: 'b_appraisal_dep' }, 'building-small')}
-        {row('b_lbl_depcost', 'Depreciation Cost : P', 'b_dep_cost', 447, 839, 606, 716, 21, { ...right, ...small }, 'building-small')}
-        {row('b_lbl_mv', 'Market Value : P', 'b_market_value', 730, 839, 859, 993, 21, { ...small, className: 'f-bold f-right', calcTrigger: 'b_mv_sync' }, 'building-small')}
+        {f('b_add_items_notes', 'Additional items notes', 730, 685, 252, 87, { multiline: true })}
+        {row('b_lbl_sub2', 'Sub Total : P', 'b_subtotal_add', 730, 775, 839, 982, 18, { ...right, calcTrigger: 'b_appraisal_sub' }, 'building-small')}
+        {row('b_lbl_totcons', "Total Cons'n Cost : P", 'b_total_cons_cost', 730, 795, 872, 982, 18, { ...small, className: 'f-bold f-right', calcTrigger: 'b_appraisal_dep' }, 'building-small')}
+        {row('b_lbl_deprate', 'Depreciation Rate:', 'b_dep_rate', 447, 816, 592, 698, 20, right, 'building-small')}
+        {row('b_lbl_totdep', 'Total % Depreciation:', 'b_total_dep_pct', 730, 816, 903, 982, 20, { ...right, calcTrigger: 'b_appraisal_dep' }, 'building-small')}
+        {row('b_lbl_depcost', 'Depreciation Cost : P', 'b_dep_cost', 447, 839, 606, 698, 21, { ...right, ...small }, 'building-small')}
+        {row('b_lbl_mv', 'Market Value : P', 'b_market_value', 730, 839, 859, 982, 21, { ...small, className: 'f-bold f-right', calcTrigger: 'b_mv_sync' }, 'building-small')}
 
         {l('b_sec_assess', 'PROPERTY ASSESSMENT', 20, 864, 970, 23, 'building-section')}
         {l('b_th_use', 'ACTUAL USE', 4, 890, 233, 23, 'building-centered')}
@@ -189,19 +191,19 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
         {l('b_th_lvl', 'ASSESSMENT LEVEL', 515, 890, 210, 23, 'building-centered')}
         {l('b_th_av', 'ASSESSED VALUE', 733, 890, 262, 23, 'building-centered')}
         {[917, 945, 973].map((y, i) => <Fragment key={y}>
-          {f(`b_pa_use_${i + 1}`, `Actual use row ${i + 1}`, 5, y, 231, 22, { className: 'f-center' })}
+          {f(`b_pa_use_${i + 1}`, `Actual use row ${i + 1}`, 5, y, 219, 22, { className: 'f-center' })}
           {i === 0 && <span className="building-label currency-sym" style={area(247, y, 21, 22)}>₱</span>}
-          {f(`b_pa_mv_${i + 1}`, `Market value row ${i + 1}`, i ? 247 : 270, y, i ? 258 : 235, 22, { ...right, calcTrigger: i < 2 ? `b_pa_${i + 1}` as CalcTrigger : undefined })}
-          {f(`b_pa_lvl_${i + 1}`, `Assessment level row ${i + 1}`, 517, y, 158, 22, { ...right, calcTrigger: i < 2 ? `b_pa_${i + 1}` as CalcTrigger : undefined })}
+          {f(`b_pa_mv_${i + 1}`, `Market value row ${i + 1}`, i ? 247 : 270, y, i ? 246 : 223, 22, { ...right, calcTrigger: i < 2 ? `b_pa_${i + 1}` as CalcTrigger : undefined })}
+          {f(`b_pa_lvl_${i + 1}`, `Assessment level row ${i + 1}`, 517, y, 138, 22, { ...right, calcTrigger: i < 2 ? `b_pa_${i + 1}` as CalcTrigger : undefined })}
           {i === 0 && <span className="building-label pct-sym" style={area(699, y, 25, 22)}>%</span>}
           {i === 0 && <span className="building-label currency-sym" style={area(735, y, 21, 22)}>₱</span>}
-          {f(`b_pa_av_${i + 1}`, `Assessed value row ${i + 1}`, i ? 735 : 759, y, i ? 259 : 235, 22, right)}
+          {f(`b_pa_av_${i + 1}`, `Assessed value row ${i + 1}`, i ? 735 : 759, y, i ? 247 : 223, 22, right)}
         </Fragment>)}
         {l('b_lbl_taxable', 'TAXABLE', 9, 1000, 93, 22)}
-        {check('b_taxable', 'Taxable', 100)}
+        {check('b_taxable', 'Taxable', 88)}
         {l('b_lbl_exempt', 'EXEMPT', 248, 1000, 84, 22)}
-        {check('b_exempt', 'Exempt', 330)}
-        {row('b_lbl_eff', 'EFFECTIVITY of Assessment / Reassessment :', 'b_effectivity', 487, 1000, 822, 993, 22, { className: 'f-bold' }, 'building-small')}
+        {check('b_exempt', 'Exempt', 318)}
+        {row('b_lbl_eff', 'EFFECTIVITY of Assessment / Reassessment :', 'b_effectivity', 487, 1000, 822, 982, 22, { className: 'f-bold' }, 'building-small')}
 
         {l('b_sig_h1', 'APPRAISED / ASSESSED BY :', 13, 1030, 485, 24)}
         {l('b_sig_h2', 'RECOMMENDING APPROVAL :', 531, 1030, 461, 24)}
@@ -218,15 +220,15 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
         {l('b_sig_city_cap', 'City Assessor', 257, 1176, 262, 24, 'building-centered')}
         {l('b_sig_city_dcap', 'Date', 564, 1176, 154, 24, 'building-centered')}
         {l('b_lbl_memo', 'MEMORANDA :', 9, 1203, 133, 23, 'building-section', { fontSize: 11 })}
-        {f('b_memoranda', 'Memoranda', 146, 1204, 847, 22, { multiline: true })}
+        {f('b_memoranda', 'Memoranda', 146, 1204, 836, 22, { multiline: true })}
         {l('b_sec_sup', 'RECORD OF SUPERSEDED ASSESSMENT', 20, 1230, 970, 28, 'building-section')}
-        {row('b_sup_td', 'TD / ARP NO.:', 'b_sup_td', 9, 1267, 132, 505, 22)}
-        {row('b_sup_pin', 'PIN:', 'b_sup_pin', 521, 1267, 565, 993, 22)}
-        {row('b_sup_owner', 'PREVIOUS OWNER:', 'b_sup_prev_owner', 9, 1299, 191, 505, 22)}
-        {row('b_sup_av', 'PREV. ASSESSED VALUE:', 'b_sup_prev_av', 521, 1299, 749, 993, 22, right)}
-        {row('b_sup_ar', 'AR PAGE NO.:', 'b_sup_ar_page', 9, 1333, 133, 505, 18)}
-        {row('b_sup_rec', 'RECORDED BY:', 'b_sup_recorded_by', 521, 1333, 658, 792, 18)}
-        {row('b_sup_dt', 'Date :', 'b_sup_date', 800, 1333, 856, 993, 18, { style: { fontSize: 9.5 } })}
+        {row('b_sup_td', 'TD / ARP NO.:', 'b_sup_td', 9, 1267, 132, 493, 22)}
+        {row('b_sup_pin', 'PIN:', 'b_sup_pin', 521, 1267, 565, 982, 22)}
+        {row('b_sup_owner', 'PREVIOUS OWNER:', 'b_sup_prev_owner', 9, 1299, 191, 493, 22)}
+        {row('b_sup_av', 'PREV. ASSESSED VALUE:', 'b_sup_prev_av', 521, 1299, 749, 982, 22, right)}
+        {row('b_sup_ar', 'AR PAGE NO.:', 'b_sup_ar_page', 9, 1333, 133, 493, 18)}
+        {row('b_sup_rec', 'RECORDED BY:', 'b_sup_recorded_by', 521, 1333, 658, 782, 18)}
+        {row('b_sup_dt', 'Date :', 'b_sup_date', 800, 1333, 856, 982, 18, { style: { fontSize: 9.5 } })}
       </div>
     </section>
   );
