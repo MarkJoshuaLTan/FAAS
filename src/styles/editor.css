@@ -608,6 +608,13 @@ html, body {
   font-size: 14px;
 }
 
+.building-check svg {
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+}
+
 .form-title-bar {
   text-align: center;
   font-size: 13.5px;
@@ -1737,6 +1744,13 @@ html, body {
   .f-input::placeholder,
   .f-textarea::placeholder {
     color: transparent !important;
+  }
+
+  /* Keyboard focus is useful on screen, but must not add a printed box. */
+  .building-check.tax-check {
+    outline: none;
+    box-shadow: none;
+    background: transparent;
   }
 
   .edit-labels-mode [data-editable-label] {

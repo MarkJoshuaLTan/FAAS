@@ -45,7 +45,7 @@ const grid: GridLine[] = [
   [511, 35.5, 511, 72.5], [750, 72.5, 750, 180], [438, 206, 438, 862],
   [132, 254, 132, 326], [220, 560, 220, 631.5], [220, 655.5, 220, 862], [722, 656.5, 722, 862],
   ...[241, 511, 729].map((x): GridLine => [x, 888.5, x, 998]),
-  ...[87, 115, 317, 345].map((x): GridLine => [x, 998, x, 1025]),
+  ...[105, 133, 335, 363].map((x): GridLine => [x, 998, x, 1025]),
   [511, 1260.5, 511, HEIGHT],
   [51, 1092, 319, 1092], [346, 1092, 487, 1092], [536, 1092, 806, 1092], [832, 1092, 979, 1092],
   [257, 1174, 519, 1174], [564, 1174, 718, 1174]
@@ -82,12 +82,19 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
   );
   const right = { className: 'f-right' };
   const small = { style: { fontSize: 9 } };
+  // Two physical prints put the marks left and low: move their centers
+  // 18 reference units right (3.31mm) and 4.5 units up (0.85mm).
   const check = (key: string, name: string, x: number) => (
-    <div className="building-check tax-check" style={area(x, 999, 26, 25)} role="checkbox"
+    <div className="building-check tax-check" style={area(x, 996, 26, 22)} role="checkbox"
       aria-label={name} aria-checked={Boolean(doc.checkboxes[key])} tabIndex={0}
       onClick={() => onToggleCheckbox(key)} onKeyDown={(e) => {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onToggleCheckbox(key); }
-      }}>{doc.checkboxes[key] ? '✓' : ''}</div>
+      }}>{doc.checkboxes[key] && (
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <polyline points="3.5,10 8,14.5 16.5,5.5" fill="none" stroke="currentColor"
+            strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}</div>
   );
 
   return (
@@ -201,9 +208,9 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
           {f(`b_pa_av_${i + 1}`, `Assessed value row ${i + 1}`, i ? 735 : 759, y, i ? 247 : 223, 22, right)}
         </Fragment>)}
         {l('b_lbl_taxable', 'TAXABLE', 9, 1000, 93, 22)}
-        {check('b_taxable', 'Taxable', 88)}
+        {check('b_taxable', 'Taxable', 106)}
         {l('b_lbl_exempt', 'EXEMPT', 248, 1000, 84, 22)}
-        {check('b_exempt', 'Exempt', 318)}
+        {check('b_exempt', 'Exempt', 336)}
         {row('b_lbl_eff', 'EFFECTIVITY of Assessment / Reassessment :', 'b_effectivity', 487, 1000, 822, 982, 22, { className: 'f-bold' }, 'building-small')}
 
         {l('b_sig_h1', 'APPRAISED / ASSESSED BY :', 13, 1030, 485, 24)}
