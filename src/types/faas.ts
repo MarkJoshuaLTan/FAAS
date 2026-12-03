@@ -38,8 +38,24 @@ export interface SketchShape {
   strokeWidth: number;
 }
 
+export interface SketchImageCrop {
+  x: number;      // percentage 0..100 of original image
+  y: number;      // percentage 0..100 of original image
+  width: number;  // percentage 0..100 of original image
+  height: number; // percentage 0..100 of original image
+}
+
+export interface SketchImageRect {
+  x: number;      // SVG viewBox 0..960
+  y: number;      // SVG viewBox 0..560
+  width: number;  // SVG viewBox units
+  height: number; // SVG viewBox units
+}
+
 export interface SketchData {
   imageDataUrl?: string;
+  imageCrop?: SketchImageCrop;
+  imageRect?: SketchImageRect;
   drawingDataUrl?: string;
   notes?: string;
   textBoxes?: SketchTextBox[];

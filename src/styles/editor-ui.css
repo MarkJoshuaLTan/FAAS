@@ -952,6 +952,151 @@
   .sketch-modal-header { background: var(--ui-surface); padding: 10px 14px; border-bottom: 1px solid var(--ui-border); }
   .sketch-modal-body { background: var(--ui-canvas); }
 
+  dialog.sketch-modal-backdrop {
+    margin: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    border: 0;
+    background: transparent;
+    color: var(--ui-text);
+    backdrop-filter: none;
+  }
+
+  dialog.sketch-modal-backdrop::backdrop {
+    background: rgba(12, 15, 11, 0.72);
+    backdrop-filter: blur(5px);
+  }
+
+  .sketch-image-status {
+    padding: 8px 16px;
+    color: var(--ui-muted);
+    font: 12px/1.4 var(--ui-font);
+  }
+
+  .sketch-image-status.is-error { color: var(--ui-danger); }
+  .sketch-crop-header { justify-content: space-between; gap: 12px; }
+  .sketch-crop-heading { display: grid; gap: 4px; text-align: left; }
+  .sketch-crop-heading strong { font-size: 14px; }
+  .sketch-crop-heading span { font-size: 12px; color: var(--ui-muted); }
+  .sketch-crop-body { min-block-size: 0; }
+
+  .sketch-crop-viewport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 16px;
+  }
+
+  .sketch-image-crop {
+    flex-shrink: 0;
+    --rc-focus-color: var(--ui-accent-text);
+    --rc-drag-handle-bg-colour: #ffffff;
+    --rc-drag-handle-size: 12px;
+    --rc-drag-bar-size: 10px;
+    --rc-border-color: #2563eb;
+  }
+
+  .sketch-inline-crop .ReactCrop__crop-mask > rect {
+    fill-opacity: 0.56;
+  }
+
+  .sketch-inline-crop .ReactCrop__crop-selection {
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.78);
+  }
+
+  .sketch-inline-crop .ReactCrop__drag-handle {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 1px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  .sketch-inline-crop .ReactCrop__rule-of-thirds-vt::before,
+  .sketch-inline-crop .ReactCrop__rule-of-thirds-vt::after,
+  .sketch-inline-crop .ReactCrop__rule-of-thirds-hz::before,
+  .sketch-inline-crop .ReactCrop__rule-of-thirds-hz::after {
+    background-color: rgba(37, 99, 235, 0.34);
+  }
+
+  .sketch-modal-paper.is-cropping {
+    outline: 1px dashed rgba(100, 116, 139, 0.55);
+    outline-offset: 1px;
+  }
+
+  .sketch-context-menu {
+    position: fixed;
+    z-index: 600;
+    min-width: 198px;
+    padding: 5px;
+    border-radius: 12px;
+    background: var(--ui-surface-elevated);
+    border: 1px solid var(--ui-border);
+    box-shadow: var(--neu-popover-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sketch-context-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ui-text);
+    font-family: var(--ui-font);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+  }
+
+  .sketch-context-item:hover:not(:disabled) {
+    background: var(--ui-hover);
+  }
+
+  .sketch-context-item:focus-visible:not(:disabled) {
+    background: var(--ui-hover);
+    outline: 2px solid var(--ui-accent-text);
+    outline-offset: -2px;
+  }
+
+  .sketch-context-item:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .sketch-context-item.is-danger {
+    color: var(--ui-danger);
+  }
+
+  .sketch-context-item.is-danger:hover:not(:disabled),
+  .sketch-context-item.is-danger:focus-visible:not(:disabled) {
+    background: var(--ui-danger-bg);
+  }
+
+  .sketch-context-sep {
+    height: 1px;
+    margin: 3px 6px;
+    background: var(--ui-border);
+  }
+  .sketch-image-spinner { animation: sketch-image-spin 1s linear infinite; }
+  @keyframes sketch-image-spin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sketch-image-spinner,
+    .sketch-image-crop .ReactCrop__crop-selection { animation: none; }
+  }
+
   :root .sketch-modal-paper,
   :root[data-theme="dark"] .sketch-modal-paper {
     background: #222222;

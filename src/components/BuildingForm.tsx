@@ -129,21 +129,22 @@ export function BuildingForm({ doc, editLabels, activeField, onFocusField, onCha
         {l('b_sec_appr', 'PROPERTY APPRAISAL', 449, 327, 544, 22, 'building-section')}
         {row('b_gd_kind', 'Kind of Bldg. :', 'b_kind_bldg', 9, 351, 134, 420, 22)}
         {row('b_gd_struct', 'Structural Type :', 'b_structural_type', 9, 376, 156, 420, 21, small)}
-        {row('b_gd_permit', 'Bldg. Permit No. :', 'b_permit_no', 9, 400, 142, 227, 22, { style: { fontSize: 8.5 } }, 'building-small')}
-        {row('b_gd_permit_dt', 'Date Issued:', 'b_permit_date', 246, 400, 336, 420, 22, small, 'building-small')}
-        {row('b_gd_cct', 'Condominium Certificate of Title (TCT):', 'b_cct_no', 9, 425, 270, 420, 20, {}, 'building-small')}
-        {row('b_gd_comp', 'Certificate of Completion issued on :', 'b_cert_completion', 9, 448, 264, 420, 20, {}, 'building-small')}
-        {row('b_gd_occ', 'Certificate of Occupancy issued on :', 'b_cert_occupancy', 9, 471, 264, 420, 19, {}, 'building-small')}
-        {row('b_gd_const', 'Date Constructed / Completed :', 'b_date_constructed', 9, 493, 244, 420, 20, {}, 'building-small')}
-        {row('b_gd_dtocc', 'Date Occupied :', 'b_date_occupied', 9, 516, 156, 420, 20)}
-        {row('b_gd_age', 'Building Age :', 'b_age', 9, 539, 143, 420, 19)}
+        {/* Extend these value regions 8 reference units (1.47mm) left; keep their right edges fixed. */}
+        {row('b_gd_permit', 'Bldg. Permit No. :', 'b_permit_no', 9, 400, 134, 227, 22, { style: { fontSize: 8.5 } }, 'building-small')}
+        {row('b_gd_permit_dt', 'Date Issued:', 'b_permit_date', 246, 400, 328, 420, 22, small, 'building-small')}
+        {row('b_gd_cct', 'Condominium Certificate of Title (TCT):', 'b_cct_no', 9, 425, 262, 420, 20, {}, 'building-small')}
+        {row('b_gd_comp', 'Certificate of Completion issued on :', 'b_cert_completion', 9, 448, 256, 420, 20, {}, 'building-small')}
+        {row('b_gd_occ', 'Certificate of Occupancy issued on :', 'b_cert_occupancy', 9, 471, 256, 420, 19, {}, 'building-small')}
+        {row('b_gd_const', 'Date Constructed / Completed :', 'b_date_constructed', 9, 493, 236, 420, 20, {}, 'building-small')}
+        {row('b_gd_dtocc', 'Date Occupied :', 'b_date_occupied', 9, 516, 148, 420, 20)}
+        {row('b_gd_age', 'Building Age :', 'b_age', 9, 539, 135, 420, 19)}
         {[
           ['b_gd_storeys', 'No. of Storeys :', 'b_storeys', 'b_gd_flr3', 'Area of 3rd Flr. :', 'b_area_3rd', 562],
           ['b_gd_flr1', 'Area of 1st Flr. :', 'b_area_1st', 'b_gd_flr4', 'Area of 4th Flr. :', 'b_area_4th', 586],
           ['b_gd_flr2', 'Area of 2nd Flr. :', 'b_area_2nd', 'b_gd_totflr', 'Total Floor Area :', 'b_total_floor_area', 610]
         ].map(([id1, text1, field1, id2, text2, field2, y], i) => <Fragment key={String(field1)}>
-          {row(String(id1), String(text1), String(field1), 9, Number(y), 141, 206, 20, { className: 'f-center', calcTrigger: i ? 'b_floor' : undefined }, 'building-small')}
-          {row(String(id2), String(text2), String(field2), 227, Number(y), 360, 420, 20, { ...right, calcTrigger: i === 2 ? 'b_appraisal' : 'b_floor' }, 'building-small')}
+          {row(String(id1), String(text1), String(field1), 9, Number(y), 133, 206, 20, { className: 'f-center', calcTrigger: i ? 'b_floor' : undefined }, 'building-small')}
+          {row(String(id2), String(text2), String(field2), 227, Number(y), 352, 420, 20, { ...right, calcTrigger: i === 2 ? 'b_appraisal' : 'b_floor' }, 'building-small')}
         </Fragment>)}
         {l('b_sec_struct', 'STRUCTURAL CHARACTERISTICS', 20, 633, 412, 21, 'building-section', { fontSize: 12 })}
         {/* Keep value regions inset from the physical column dividers. */}
