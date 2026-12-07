@@ -525,10 +525,10 @@ html, body {
   padding: 10mm 0 0 14mm;
 }
 
-/* Measured from the physical printed Land alignment test (18.15cm x 25.9cm
-   internal border): 16.4mm from the left edge and 11mm from the top on US Letter. */
+/* Calibrated from two physical Land alignment prints (18.15cm x 25.9cm
+   internal border): 16.0mm from the left edge and 10.0mm from the top on US Letter. */
 .faas-sheet-land {
-  padding: 11mm 0 0 16.4mm;
+  padding: 10mm 0 0 16mm;
 }
 
 .building-grid {
