@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type { EditorSettings, FieldStyle, FormType, PrintCalibration, PrintMode } from '../types/faas';
 import { SelectMenu } from './SelectMenu';
+import { TextColorMenu } from './TextColorMenu';
 
 const PRINT_MODE_OPTIONS: ReadonlyArray<{ value: PrintMode; label: string }> = [
   { value: 'data-only', label: 'Data only (Pre-printed paper)' },
@@ -224,6 +225,15 @@ export function Toolbar({
               <CaseUpper size={14} />
             </button>
           </div>
+
+          <span className="tool-sep" aria-hidden="true" />
+
+          <TextColorMenu
+            value={activeFieldStyle.color}
+            disabled={!activeField}
+            disabledTitle={formatDisabledTitle}
+            onChange={(color) => onUpdateFieldStyle({ color })}
+          />
 
           <span className="tool-sep" aria-hidden="true" />
 
