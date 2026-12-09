@@ -18,10 +18,10 @@
 
   --sheet-width: 8.5in;
   --sheet-min-height: 11in;
-  /* Calibrated Building internal border on US Letter paper (18.4 cm wide;
-     verified 184.2mm x 260.3mm from physical test-box alignment print). */
-  --frame-width: 184.2mm;
-  --frame-height: 260.3mm;
+  /* Closed-loop calibrated Building internal border on US Letter paper
+     (verified 184.6mm x 262.1mm from two physical test-box alignment prints). */
+  --frame-width: 184.6mm;
+  --frame-height: 262.1mm;
   /* Measured Land internal border on US Letter paper: 18.15 cm x 25.9 cm. */
   --land-frame-width: 181.5mm;
   --land-frame-height: 259mm;
@@ -530,10 +530,10 @@ html, body {
   overflow: visible;
 }
 
-/* Calibrated from physical Building test-box alignment print:
-   16.5mm from the left edge (+2.5mm) and 10.9mm from the top (+0.9mm) on US Letter. */
+/* Closed-loop calibrated from two physical Building test-box alignment prints:
+   15.8mm from the left edge and 11.1mm from the top on US Letter. */
 .faas-sheet-building {
-  padding: 10.9mm 0 0 16.5mm;
+  padding: 11.1mm 0 0 15.8mm;
 }
 
 /* Calibrated from two physical Land alignment prints (18.15cm x 25.9cm
