@@ -24,6 +24,7 @@ import {
 import type { EditorSettings, FieldStyle, FormType, PrintCalibration, PrintMode } from '../types/faas';
 import { SelectMenu } from './SelectMenu';
 import { TextColorMenu } from './TextColorMenu';
+import { InstallAppMenu } from './InstallAppMenu';
 
 const PRINT_MODE_OPTIONS: ReadonlyArray<{ value: PrintMode; label: string }> = [
   { value: 'data-only', label: 'Data only (Pre-printed paper)' },
@@ -112,6 +113,17 @@ export function Toolbar({
       <div className="toolbar-bar">
         {/* Zone 1: Document & Form Context */}
         <div className="toolbar-zone zone-doc">
+          <div className="toolbar-brand" title="FAAS Form Editor — Building & Land">
+            <img
+              src="./icons/icon.svg"
+              alt="FAAS"
+              width={28}
+              height={28}
+              className="toolbar-brand-icon"
+              draggable={false}
+            />
+          </div>
+
           <button
             type="button"
             className={`btn btn-compact ${settings.showSidebar ? 'active-toggle' : ''}`}
@@ -355,6 +367,8 @@ export function Toolbar({
             >
               {settings.theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
             </button>
+
+            <InstallAppMenu />
           </div>
 
           <span className="toolbar-divider" aria-hidden="true" />

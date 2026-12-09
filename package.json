@@ -2,11 +2,64 @@
   "name": "faas-editor",
   "private": true,
   "version": "1.0.0",
+  "description": "Offline FAAS Building & Land Form Editor (Windows 7-11)",
+  "author": "FAAS Form Editor",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:start": "electron .",
+    "build:exe": "npm run build && electron-builder --win --x64",
+    "build:exe:win32": "npm run build && electron-builder --win --ia32"
+  },
+  "build": {
+    "appId": "com.faas.formeditor",
+    "productName": "FAAS Form Editor",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/downloads/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "FAAS-Form-Editor-${version}-Portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FAAS Form Editor",
+      "artifactName": "FAAS-Form-Editor-Setup-${version}.exe"
+    }
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -19,6 +72,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^22.3.27",
+    "electron-builder": "^24.13.3",
     "typescript": "~5.7.2",
     "vite": "^6.1.0"
   }
