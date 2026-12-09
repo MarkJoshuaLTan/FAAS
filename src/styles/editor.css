@@ -18,9 +18,10 @@
 
   --sheet-width: 8.5in;
   --sheet-min-height: 11in;
-  /* Measured Building frame on US Letter paper. */
-  --frame-width: 7.25in;
-  --frame-height: 10.185in;
+  /* Calibrated Building internal border on US Letter paper (18.4 cm wide;
+     verified 184.2mm x 260.3mm from physical test-box alignment print). */
+  --frame-width: 184.2mm;
+  --frame-height: 260.3mm;
   /* Measured Land internal border on US Letter paper: 18.15 cm x 25.9 cm. */
   --land-frame-width: 181.5mm;
   --land-frame-height: 259mm;
@@ -466,13 +467,23 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 22px 16px 48px;
+  padding: 22px 16px 64px;
   overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.sheet-stage {
+  width: calc(var(--sheet-width) * var(--zoom));
+  height: calc(var(--sheet-min-height) * var(--zoom));
+  flex-shrink: 0;
+  transition: width 0.15s ease, height 0.15s ease;
 }
 
 .sheet-wrapper {
+  width: var(--sheet-width);
+  height: var(--sheet-min-height);
   transform: scale(var(--zoom));
-  transform-origin: top center;
+  transform-origin: top left;
   transition: transform 0.15s ease;
 }
 
@@ -519,10 +530,10 @@ html, body {
   overflow: visible;
 }
 
-/* The photo places the Building frame about 14mm from the left edge and
-   10mm from the top. Printer feed differences use the X/Y calibration. */
+/* Calibrated from physical Building test-box alignment print:
+   16.5mm from the left edge (+2.5mm) and 10.9mm from the top (+0.9mm) on US Letter. */
 .faas-sheet-building {
-  padding: 10mm 0 0 14mm;
+  padding: 10.9mm 0 0 16.5mm;
 }
 
 /* Calibrated from two physical Land alignment prints (18.15cm x 25.9cm
@@ -619,10 +630,8 @@ html, body {
 }
 
 .building-sketch .sketch-preview-wrap {
-  /* Expand only the drawing area: 1.32mm left and 1.06mm up.
-     The title, footer, and right/bottom edges retain their printed positions. */
-  margin-inline-start: -5px;
-  margin-block-start: -2px;
+  margin-inline-start: 0;
+  margin-block-start: 0;
 }
 
 .building-check.tax-check {
@@ -1733,6 +1742,11 @@ html, body {
     padding: 0 !important;
     display: block !important;
     overflow: visible !important;
+  }
+
+  .sheet-stage {
+    width: 8.5in !important;
+    height: 11in !important;
   }
 
   .sheet-wrapper {

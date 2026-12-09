@@ -1000,10 +1000,13 @@
 
   .workspace {
     min-width: 0;
-    padding: 18px 20px 48px;
+    padding: 18px 20px 64px;
     align-items: safe center;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
+  .sheet-stage,
   .sheet-wrapper {
     flex-shrink: 0;
   }

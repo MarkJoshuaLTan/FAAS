@@ -112,30 +112,32 @@ export function App() {
         )}
 
         <main className="workspace">
-          <div className="sheet-wrapper">
-            {activeDoc.formType === 'building' ? (
-              <BuildingForm
-                doc={activeDoc}
-                editLabels={settings.editLabels}
-                activeField={activeField}
-                onFocusField={setActiveField}
-                onChangeField={updateField}
-                onToggleCheckbox={toggleCheckbox}
-                onChangeLabel={updateLabel}
-                onChangeSketch={updateSketch}
-              />
-            ) : (
-              <LandForm
-                doc={activeDoc}
-                editLabels={settings.editLabels}
-                activeField={activeField}
-                onFocusField={setActiveField}
-                onChangeField={updateField}
-                onToggleCheckbox={toggleCheckbox}
-                onChangeLabel={updateLabel}
-                onChangeSketch={updateSketch}
-              />
-            )}
+          <div className="sheet-stage">
+            <div className="sheet-wrapper">
+              {activeDoc.formType === 'building' ? (
+                <BuildingForm
+                  doc={activeDoc}
+                  editLabels={settings.editLabels}
+                  activeField={activeField}
+                  onFocusField={setActiveField}
+                  onChangeField={updateField}
+                  onToggleCheckbox={toggleCheckbox}
+                  onChangeLabel={updateLabel}
+                  onChangeSketch={updateSketch}
+                />
+              ) : (
+                <LandForm
+                  doc={activeDoc}
+                  editLabels={settings.editLabels}
+                  activeField={activeField}
+                  onFocusField={setActiveField}
+                  onChangeField={updateField}
+                  onToggleCheckbox={toggleCheckbox}
+                  onChangeLabel={updateLabel}
+                  onChangeSketch={updateSketch}
+                />
+              )}
+            </div>
           </div>
         </main>
       </div>
