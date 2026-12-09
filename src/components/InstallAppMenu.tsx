@@ -16,11 +16,9 @@ declare global {
 }
 
 const WIN_INSTALLER_URL =
-  import.meta.env.VITE_WIN_INSTALLER_URL ||
-  'https://github.com/MarkJoshuaLTan/FAAS/releases/latest/download/FAAS-Form-Editor-Setup-1.0.0.exe';
+  import.meta.env.VITE_WIN_INSTALLER_URL || './downloads/FAAS-Form-Editor-Setup-1.0.0.exe';
 const WIN_PORTABLE_URL =
-  import.meta.env.VITE_WIN_PORTABLE_URL ||
-  'https://github.com/MarkJoshuaLTan/FAAS/releases/latest/download/FAAS-Form-Editor-1.0.0-Portable.exe';
+  import.meta.env.VITE_WIN_PORTABLE_URL || './downloads/FAAS-Form-Editor-1.0.0-Portable.exe';
 
 export function InstallAppMenu() {
   const isDesktopExe = typeof window !== 'undefined' && Boolean(window.__FAAS_DESKTOP__?.isDesktop);
